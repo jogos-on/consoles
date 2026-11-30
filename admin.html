@@ -267,7 +267,7 @@ gemini-2.5-flash-lite</textarea></label>
   <div id="ytn" style="color:var(--mu);margin:4px 0 8px"></div>
   <div class="crow"><span style="color:var(--mu)">Tipo:</span><button class="s" id="yiso" type="button" aria-pressed="true" onclick="ytTipo('ISO')">ISO</button><button class="s" id="yrom" type="button" aria-pressed="false" onclick="ytTipo('ROM')">ROM</button></div>
   <button type="button" id="ytt" style="width:100%;margin:12px 0 0" onclick="ytTelegram(this)">✈️ Copiar para o Telegram</button>
-  <div style="color:var(--mu);font-size:.8rem;margin-top:4px">Copia o post pronto: título em negrito e sublinhado, descrição e link do jogo no catálogo.</div>
+  <div style="color:var(--mu);font-size:.8rem;margin-top:4px">Copia o post pronto (título em negrito e sublinhado, descrição e link do jogo) e baixa a capa do jogo em seguida.</div>
   <div id="ytb"></div>
   <div class="ya"><button onclick="ytCopiarTudo(this)">📋 Copiar tudo</button><button class="s" onclick="$('ytd').close()">Fechar</button></div>
 </dialog>
@@ -881,8 +881,34 @@ async function ytTelegram(btn){
     g.removeAllRanges();d.remove();
     if(!ok)ok=await navigator.clipboard.writeText(txt).then(()=>true,()=>false);
   }
-  btn.textContent=ok?"✅ Copiado":"❌ Não copiou";
-  setTimeout(()=>btn.textContent="✈️ Copiar para o Telegram",1500);
+  let capaOk=null;
+  if(ok){await new Promise(r=>setTimeout(r,400));capaOk=await baixarCapaJogo(ytJogo)}
+  btn.textContent=ok?(capaOk===false?"✅ Texto copiado · ❌ capa não baixou":capaOk?"✅ Copiado + capa baixada":"✅ Copiado (jogo sem capa)"):"❌ Não copiou";
+  setTimeout(()=>btn.textContent="✈️ Copiar para o Telegram",2200);
+}
+async function baixarCapaJogo(j){
+  try{
+    let p=j.capa||"";
+    if(!p)p=await acharCapa(j);
+    if(!p)return null;
+    let blob=null;
+    const pend=filaCapas.find(t=>t.caminho===p);
+    if(pend&&pend.dados){
+      try{const bin=atob(String(pend.dados).replace(/^data:[^,]*,/,""));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);blob=new Blob([u],{type:"image/jpeg"})}catch(_){}
+    }
+    if(!blob){
+      for(const url of [p,SITE_BASE+"/"+p]){
+        try{const r=await fetch(url+(url.includes("?")?"&":"?")+"dl="+Date.now());if(r.ok){blob=await r.blob();break}}catch(_){}
+      }
+    }
+    if(!blob)return false;
+    const ext=((p.split("?")[0].match(/\.(jpe?g|png|webp|gif)$/i)||[])[1]||"jpg").toLowerCase();
+    const a=document.createElement("a"),u=URL.createObjectURL(blob);
+    a.href=u;a.download=slug(j.titulo)+"."+ext;a.style.display="none";
+    document.body.appendChild(a);a.click();
+    setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},3000);
+    return true;
+  }catch(e){return false}
 }
 function ytCopiarTudo(btn){
   const txt=[...$("ytb").querySelectorAll("textarea")].map(t=>t.dataset.rot.toUpperCase()+"\n"+t.value).join("\n\n");
