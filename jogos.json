@@ -806,5 +806,16 @@
     "link": "https://4br.me/KlAS",
     "descricao": "Uma coletânea clássica que reúne diversos títulos consagrados do ouriço azul originalmente lançados para o Mega Drive e Game Gear. Inclui extras como artes conceituais, quadrinhos e jogos desbloqueáveis.",
     "capa": "capas/ps2/sonic-mega-collection-plus.jpg"
+  },
+  {
+    "id": "super-colecao-7-784-jogos-ps2",
+    "titulo": "Super Coleção 7.784 Jogos",
+    "console": "ps2",
+    "popular": false,
+    "genero": "Coletânea / Emulação",
+    "ano": "2007",
+    "link": "https://4br.me/3S7jJGmy",
+    "descricao": "É uma das coletâneas não oficiais (homebrew) mais famosas e nostálgicas do PlayStation 2 no Brasil. Muito popular nas feiras e camelôs nos anos 2000 e 2010, ela funciona como uma grande central de emulação em um único DVD (com tamanho aproximado de 3 GB a 3,5 GB)",
+    "capa": "capas/ps2/super-colecao-7-784-jogos.jpg"
   }
 ]
