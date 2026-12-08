@@ -795,5 +795,16 @@
     "capa": "capas/ps1/dragon-ball-gt-final-bout-dublado-e-traduzido.jpg",
     "senha": "ch1n.com.br",
     "ptbr": true
+  },
+  {
+    "id": "sonic-mega-collection-plus-ps2",
+    "titulo": "Sonic Mega Collection Plus",
+    "console": "ps2",
+    "popular": false,
+    "genero": "Coletânea / Plataforma",
+    "ano": "2006",
+    "link": "https://4br.me/KlAS",
+    "descricao": "Uma coletânea clássica que reúne diversos títulos consagrados do ouriço azul originalmente lançados para o Mega Drive e Game Gear. Inclui extras como artes conceituais, quadrinhos e jogos desbloqueáveis.",
+    "capa": "capas/ps2/sonic-mega-collection-plus.jpg"
   }
 ]
