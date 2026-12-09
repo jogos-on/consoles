@@ -832,5 +832,18 @@
     "descricao": "Um aclamado jogo de tiro ambientado na Segunda Guerra Mundial, onde o jogador assume o papel de um agente da OSS em missões infiltradas atrás das linhas inimigas. A sequência, Medal of Honor: Underground, também foi lançada para a mesma plataforma no ano seguinte.",
     "capa": "capas/ps1/medal-of-honor-dublado.jpg",
     "video": "IBENq0ktU98"
+  },
+  {
+    "id": "twisted-metal-2-pt-br-ps1",
+    "titulo": "Twisted Metal 2 (PT BR)",
+    "console": "ps1",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Combate veicular / Ação",
+    "ano": "1996",
+    "link": "https://4br.me/e3eQx",
+    "senha": "ch1n.com.br",
+    "descricao": "Sequência do clássico jogo de combate veicular, onde motoristas armados competem em arenas destrutivas pelo prêmio supremo. O título expande a fórmula original com novos personagens, cenários globais e combos de ataques especiais.",
+    "capa": "capas/ps1/twisted-metal-2-pt-br.jpg"
   }
 ]
