@@ -869,5 +869,16 @@
     "link": "https://4br.me/zo9S",
     "descricao": "Com tudo desbloqueado. Sequência do popular jogo de futebol de rua da EA Sports, focado em dribles vistosos, truques e partidas dinâmicas no estilo arcade. O título traz novos movimentos com a bola, modos de jogo desafiadores e craques mundiais adaptados para o ambiente urbano.",
     "capa": "capas/ps2/fifa-street-2-plus-dx.jpg"
+  },
+  {
+    "id": "crash-bandicoot-2-mod-sonic-ps1",
+    "titulo": "Crash Bandicoot 2: Mod Sonic",
+    "console": "ps1",
+    "popular": true,
+    "genero": "Plataforma",
+    "ano": "1997",
+    "link": "https://4br.me/MoAE",
+    "descricao": "N. Cortex está de volta em um plano maligno e cabe ao Sonic coletar anéis para salvá-lo. Explore novos mundos congelados, pântanos e instalações espaciais neste clássico de plataforma.",
+    "capa": "capas/ps1/crash-bandicoot-2-mod-sonic.jpg"
   }
 ]
