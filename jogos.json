@@ -858,5 +858,16 @@
     "senha": "ch1n.com.br",
     "descricao": "Jogo de corrida estilo kart que reúne personagens clássicos dos desenhos animados da Nickelodeon em diversas pistas divertidas. Os jogadores podem competir usando veículos temáticos e habilidades especiais de seus personagens favoritos.",
     "capa": "capas/ps1/nicktoons-racing-dublado.jpg"
+  },
+  {
+    "id": "fifa-street-2-plus-dx-ps2",
+    "titulo": "FIFA Street 2 Plus DX",
+    "console": "ps2",
+    "popular": false,
+    "genero": "Esportes / Futebol",
+    "ano": "2006",
+    "link": "https://4br.me/zo9S",
+    "descricao": "Com tudo desbloqueado. Sequência do popular jogo de futebol de rua da EA Sports, focado em dribles vistosos, truques e partidas dinâmicas no estilo arcade. O título traz novos movimentos com a bola, modos de jogo desafiadores e craques mundiais adaptados para o ambiente urbano.",
+    "capa": "capas/ps2/fifa-street-2-plus-dx.jpg"
   }
 ]
