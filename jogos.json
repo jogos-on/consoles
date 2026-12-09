@@ -817,5 +817,17 @@
     "link": "https://4br.me/3S7jJGmy",
     "descricao": "É uma das coletâneas não oficiais (homebrew) mais famosas e nostálgicas do PlayStation 2 no Brasil. Muito popular nas feiras e camelôs nos anos 2000 e 2010, ela funciona como uma grande central de emulação em um único DVD (com tamanho aproximado de 3 GB a 3,5 GB)",
     "capa": "capas/ps2/super-colecao-7-784-jogos.jpg"
+  },
+  {
+    "id": "medal-of-honor-dublado-ps1",
+    "titulo": "Medal of Honor (Dublado)",
+    "console": "ps1",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Tiro em primeira pessoa",
+    "ano": "1999",
+    "link": "https://4br.me/NGfo",
+    "descricao": "Um aclamado jogo de tiro ambientado na Segunda Guerra Mundial, onde o jogador assume o papel de um agente da OSS em missões infiltradas atrás das linhas inimigas. A sequência, Medal of Honor: Underground, também foi lançada para a mesma plataforma no ano seguinte.",
+    "capa": "capas/ps1/medal-of-honor-dublado.jpg"
   }
 ]
