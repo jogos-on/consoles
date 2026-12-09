@@ -845,5 +845,18 @@
     "senha": "ch1n.com.br",
     "descricao": "Sequência do clássico jogo de combate veicular, onde motoristas armados competem em arenas destrutivas pelo prêmio supremo. O título expande a fórmula original com novos personagens, cenários globais e combos de ataques especiais.",
     "capa": "capas/ps1/twisted-metal-2-pt-br.jpg"
+  },
+  {
+    "id": "nicktoons-racing-dublado-ps1",
+    "titulo": "Nicktoons Racing (Dublado)",
+    "console": "ps1",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Corrida / Esportes",
+    "ano": "2000",
+    "link": "https://4br.me/58jR3bEHQP",
+    "senha": "ch1n.com.br",
+    "descricao": "Jogo de corrida estilo kart que reúne personagens clássicos dos desenhos animados da Nickelodeon em diversas pistas divertidas. Os jogadores podem competir usando veículos temáticos e habilidades especiais de seus personagens favoritos.",
+    "capa": "capas/ps1/nicktoons-racing-dublado.jpg"
   }
 ]
