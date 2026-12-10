@@ -893,5 +893,18 @@
     "senha": "jogostraduzidos.com",
     "descricao": "Você assume o papel de Jimmy Hopkins, um adolescente rebelde que precisa sobreviver à dinâmica social e ao rigor de um internato escolar. O jogo mistura exploração de um mundo aberto com aulas, missões e travessuras típicas da adolescência.",
     "capa": "capas/ps2/bully-dublado.jpg"
+  },
+  {
+    "id": "god-of-war-ii-dublado-versao-8gb-ps2",
+    "titulo": "God of War II (Dublado - versão 8gb)",
+    "console": "ps2",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Ação / Aventura",
+    "ano": "2007",
+    "link": "https://4br.me/QEaHxD5H2I",
+    "senha": "jogostraduzidos.com",
+    "descricao": "Kratos embarca em uma jornada épica para alterar seu destino e se vingar dos deuses do Olimpo. O jogo traz combates brutais, quebra-cabeças desafiadores e chefes grandiosos.",
+    "capa": "capas/ps2/god-of-war-ii-dublado-versao-8gb.jpg"
   }
 ]
