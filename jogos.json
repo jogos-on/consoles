@@ -880,5 +880,18 @@
     "link": "https://4br.me/MoAE",
     "descricao": "N. Cortex está de volta em um plano maligno e cabe ao Sonic coletar anéis para salvá-lo. Explore novos mundos congelados, pântanos e instalações espaciais neste clássico de plataforma.",
     "capa": "capas/ps1/crash-bandicoot-2-mod-sonic.jpg"
+  },
+  {
+    "id": "bully-dublado-ps2",
+    "titulo": "Bully (Dublado)",
+    "console": "ps2",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Ação / Aventura",
+    "ano": "2006",
+    "link": "https://4br.me/akJjwi9LU",
+    "senha": "jogostraduzidos.com",
+    "descricao": "Você assume o papel de Jimmy Hopkins, um adolescente rebelde que precisa sobreviver à dinâmica social e ao rigor de um internato escolar. O jogo mistura exploração de um mundo aberto com aulas, missões e travessuras típicas da adolescência.",
+    "capa": "capas/ps2/bully-dublado.jpg"
   }
 ]
