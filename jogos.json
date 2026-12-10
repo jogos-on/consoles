@@ -907,5 +907,18 @@
     "senha": "jogostraduzidos.com",
     "descricao": "Kratos embarca em uma jornada épica para alterar seu destino e se vingar dos deuses do Olimpo. O jogo traz combates brutais, quebra-cabeças desafiadores e chefes grandiosos.",
     "capa": "capas/ps2/god-of-war-ii-dublado-versao-8gb.jpg"
+  },
+  {
+    "id": "medal-of-honor-vanguard-pt-br-ps2",
+    "titulo": "Medal of Honor: Vanguard (PT BR)",
+    "console": "ps2",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Tiro em primeira pessoa / Ação",
+    "ano": "2007",
+    "link": "https://4br.me/KC1Cv7Eg",
+    "senha": "jogostraduzidos.com",
+    "descricao": "Acompanhe o cabo Frank Keegan da 82ª Divisão Aerotransportada em missões críticas pela Europa durante a Segunda Guerra Mundial. O jogo foca em combates intensos com saltos de paraquedas no início de cada fase.",
+    "capa": "capas/ps2/medal-of-honor-vanguard-pt-br.jpg"
   }
 ]
