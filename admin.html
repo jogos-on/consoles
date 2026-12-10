@@ -95,11 +95,11 @@ body.sel{padding-bottom:96px}body.sel #msg{bottom:80px}
 .crow small{color:var(--mu);white-space:nowrap}.crow button{margin:0;padding:6px 9px;font-size:1.05rem;line-height:1}
 .flt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.flt>*{flex:1 1 140px}
 #capaInfo{display:none;margin-top:10px;font-size:.9rem;color:var(--ok)}
-#capaInfo img{max-width:120px;max-height:120px;border-radius:8px;display:block;margin-bottom:6px}
-#capaWrap{position:relative;display:inline-block;vertical-align:top}
+#capaInfo img{width:100%;height:100%;object-fit:fill;border-radius:8px;display:block;margin-bottom:6px}
+#capaWrap{position:relative;display:block;width:120px;aspect-ratio:3/4;container-type:inline-size}
 #capaWrap img{margin-bottom:0}
-#capaPh{display:none;width:120px;aspect-ratio:3/4;place-items:center;text-align:center;border-radius:8px;background:#151b30;border:1px solid #39425e;font:italic 800 1.3rem/1 "Barlow Condensed",Barlow,sans-serif;text-transform:uppercase;color:#ffd400}
-#capaWrap .br{position:absolute;top:4px;right:5px;z-index:1;width:20px;height:14px;border-radius:2px;box-shadow:0 0 0 1px #0008,0 1px 3px #000c;pointer-events:none;display:none}
+#capaPh{display:none;width:100%;height:100%;box-sizing:border-box;place-items:center;text-align:center;border-radius:8px;background:#151b30;border:1px solid #39425e;font:italic 800 1.3rem/1 "Barlow Condensed",Barlow,sans-serif;text-transform:uppercase;color:#ffd400}
+#capaWrap .br{position:absolute;top:4px;right:5px;z-index:1;width:max(11px,15cqw);height:max(8px,10.5cqw);border-radius:2px;box-shadow:0 0 0 1px #0008,0 1px 3px #000c;pointer-events:none;display:none}
 #capaTxt{margin-top:6px}
 #ytd{width:min(560px,94vw);max-height:92vh;overflow:auto}
 #ytd .yb{margin-top:12px}
@@ -720,7 +720,7 @@ async function escolherCapa(input,consoleId,aoSalvar,dois){
   }catch(e){input.value="";aviso(e.message)}
 }
 $("cpf").onchange=()=>{const j=cpAtual();if(j)escolherCapa($("cpf"),j.console,cpSalvar)};
-$("arq").onchange=()=>escolherCapa($("arq"),$("console").value,salvarJogo,true);
+$("arq").onchange=async()=>{await escolherCapa($("arq"),$("console").value,salvarJogo,true);prevCapa()};
 function cpPesquisar(){const j=cpAtual();if(!j)return;window.open("https://www.google.com/search?tbm=isch&q="+encodeURIComponent(j.titulo+" cover "+conNome(j.console).replace(/[^\p{L}\p{N} ]/gu,"").trim()),"_blank","noopener")}
 function cpPular(){cpI++;cpMostrar()}
 const filaCapas=[];let filaOn=false;
@@ -957,7 +957,7 @@ function lista(){
 function limpar(){
   edit=null;$("ft").textContent="Novo jogo";
   ["titulo","genero","ano","link","descricao","senha","video","arq"].forEach(k=>$(k).value="");
-  $("popular").checked=false;$("ptbr").checked=false;$("oculto").checked=false;$("categoria").value="";chipsSync("categoria");$("capaInfo").style.display="none";$("capaPh").style.display="none";$("capaFlag").style.display="none";$("capaPrev").style.display="none";$("trocar").style.display="none";$("voltar").style.display="none";$("lkInfo").textContent="";
+  $("popular").checked=false;$("ptbr").checked=false;$("oculto").checked=false;$("categoria").value="";chipsSync("categoria");$("capaInfo").style.display="none";$("capaPh").style.display="none";$("capaFlag").style.display="none";$("capaPrev").style.display="none";$("trocar").style.display="none";$("voltar").style.display="none";$("lkInfo").textContent="";capaReg=null;verif=false;prevCapa();
 }
 async function existe(p){try{const r=await fetch(p+"?"+Date.now(),{method:"HEAD"});return r.ok}catch(e){return false}}
 async function acharCapa(j){
@@ -966,28 +966,34 @@ async function acharCapa(j){
   if(C.token&&C.user&&C.repo)for(const p of cand){try{if(await api(p+"?ref="+C.branch))return p}catch(e){}}
   return "";
 }
+var capaReg=null,verif=false,capaBlob=null;
 async function statusCapa(j,i){
-  const box=$("capaInfo"),im=$("capaPrev"),tx=$("capaTxt");
-  box.style.display="block";im.style.display="none";$("capaPh").style.display="none";$("capaFlag").style.display="none";$("trocar").style.display="none";tx.textContent="Verificando capa...";
+  capaReg=null;verif=true;prevCapa();
   const p=await acharCapa(j);
   if(edit!==i)return;
-  if(p){
-    const nova=j.capa!==p;j.capa=p;im.src=p;im.style.display="block";
-    tx.textContent="✔ Capa já cadastrada";$("trocar").style.display="inline";
-    flagPrev();
-    if(nova)lista();
-  }else{tx.textContent="Sem capa cadastrada.";$("capaPh").style.display="grid";flagPrev()}
+  verif=false;
+  if(p){const nova=j.capa!==p;j.capa=p;capaReg=p;prevCapa();if(nova)lista()}else prevCapa();
 }
-function flagPrev(){
-  const on=$("ptbr").checked,box=$("capaInfo"),im=$("capaPrev"),ph=$("capaPh"),fl=$("capaFlag");
-  if(edit===null){
-    if(on&&!$("arq").files[0]){box.style.display="block";im.style.display="none";ph.style.display="grid";$("capaTxt").textContent="Prévia: jogo sem capa";fl.style.display="block"}
-    else{box.style.display="none";ph.style.display="none";fl.style.display="none"}
-    return;
-  }
-  fl.style.display=on&&(im.style.display==="block"||ph.style.display==="grid")?"block":"none";
+// prévia em tempo real: capa recortada (ou a já cadastrada), no formato do console escolhido, com a bandeira se PT-BR
+function prevCapa(){
+  const box=$("capaInfo"),im=$("capaPrev"),ph=$("capaPh"),fl=$("capaFlag"),tx=$("capaTxt"),w=$("capaWrap"),tr=$("trocar");
+  const cs=CONS.find(c=>c.id===$("console").value),[pa,pb]=String((cs&&cs.prop)||"1/1").split("/").map(Number),ar=(pa/pb)||1;
+  w.style.aspectRatio=ar;w.style.width=(ar>1.2?170:ar>=.95?140:120)+"px";
+  if(capaBlob){URL.revokeObjectURL(capaBlob);capaBlob=null}
+  const f=$("arq").files[0],on=$("ptbr").checked;
+  let src="",msg="";
+  if(f){capaBlob=URL.createObjectURL(f);src=capaBlob;msg="✔ Nova capa recortada (será publicada ao salvar o jogo)"}
+  else if(capaReg){src=capaReg;msg="✔ Capa já cadastrada"}
+  if(verif&&!src){box.style.display="block";im.style.display="none";ph.style.display="none";fl.style.display="none";tr.style.display="none";tx.textContent="Verificando capa...";return}
+  if(!src&&edit===null&&!on){box.style.display="none";fl.style.display="none";tr.style.display="none";return}
+  box.style.display="block";
+  if(src){im.src=src;im.style.display="block";ph.style.display="none"}else{im.style.display="none";ph.style.display="grid"}
+  fl.style.display=on?"block":"none";
+  tx.textContent=src?msg:(edit!==null?"Sem capa cadastrada.":"Prévia: jogo sem capa");
+  tr.style.display=capaReg?"inline":"none";
 }
-$("ptbr").addEventListener("change",flagPrev);
+function flagPrev(){prevCapa()}
+$("ptbr").addEventListener("change",prevCapa);$("console").addEventListener("change",prevCapa);
 function editar(i){
   const j=jogos[i];edit=i;$("ft").textContent="Editando: "+j.titulo;
   ["titulo","console","genero","ano","link","descricao","senha"].forEach(k=>$(k).value=j[k]||"");$("video").value=j.video?"https://youtu.be/"+j.video:"";
