@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230e1428%22%2F%3E%3Cpath%20d%3D%22M20%2020H44C51%2020%2055%2024%2056%2031L59%2043C60%2048%2057%2052%2052%2052C48%2052%2046%2050%2044%2047H20C18%2050%2016%2052%2012%2052C7%2052%204%2048%205%2043L8%2031C9%2024%2013%2020%2020%2020Z%22%20fill%3D%22%23f5c518%22%2F%3E%3Crect%20x%3D%2216%22%20y%3D%2232%22%20width%3D%2210%22%20height%3D%224%22%20rx%3D%221%22%20fill%3D%22%230e1428%22%2F%3E%3Crect%20x%3D%2219%22%20y%3D%2229%22%20width%3D%224%22%20height%3D%2210%22%20rx%3D%221%22%20fill%3D%22%230e1428%22%2F%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2231%22%20r%3D%222.8%22%20fill%3D%22%230e1428%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2237%22%20r%3D%222.8%22%20fill%3D%22%230e1428%22%2F%3E%3C%2Fsvg%3E">
 <title>Catálogo de Jogos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#070a14">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="description" content="Explore nossa coleção de jogos retrô para PS1, PS2 e Super Nintendo. Escolha seu jogo e divirta-se!">
 
 <meta property="og:type" content="website">
@@ -166,6 +169,11 @@ dialog::backdrop{background:#000a}
 }
 @media(max-width:560px){.sh h2{font-size:1.5rem}}
 @media(max-width:400px){.top img,.top .ph{width:40%!important}}
+.nv{position:absolute;right:2cqw;bottom:2cqw;z-index:1;padding:.8cqw 2.4cqw;border-radius:2cqw;background:#e11d48;color:#fff;font:normal 700 max(8px,8cqw)/1.25 Barlow,sans-serif;pointer-events:none}
+#fil{align-items:center;padding-top:0}#fil[hidden],#inst[hidden]{display:none}
+#fil .chip,#fil select{padding:6px 12px;font-size:.9rem}
+#fil select{border:1px solid #2a3350;border-radius:999px;background:#0d1224;color:var(--fg);font-family:inherit;max-width:100%}
+#inst{margin-left:6px}
 </style>
 </head>
 <body>
@@ -176,6 +184,7 @@ dialog::backdrop{background:#000a}
       <h1><span class="a" id="t1">Catálogo</span><span class="b" id="t2">de jogos</span></h1>
       <div class="sub"><i></i><span id="st">Reviva grandes clássicos!</span><i></i></div>
       <button type="button" id="lk" class="like" hidden aria-pressed="false"><span class="ic">👍</span> <span id="lkt">Curtir o site</span> <b id="lkn"></b></button>
+      <button type="button" id="inst" class="like" hidden>📲 Instalar app</button>
       <div id="redes" class="redes" hidden></div>
     </div>
     <img id="hero" alt="" hidden onerror="this.remove()">
@@ -184,6 +193,14 @@ dialog::backdrop{background:#000a}
     <input id="q" type="search" placeholder="Buscar jogo" aria-label="Buscar jogo">
     <button class="chip" data-f="todos" aria-pressed="true">Todos</button>
     <span id="cchips" style="display:contents"></span>
+    <button type="button" class="chip" id="fbt" aria-expanded="false" aria-controls="fil">Filtros</button>
+  </div>
+  <div class="bar" id="fil" hidden>
+    <button type="button" class="chip" data-x="ptbr" aria-pressed="false">PT-BR</button>
+    <button type="button" class="chip" data-x="video" aria-pressed="false">Com vídeo</button>
+    <button type="button" class="chip" data-x="novo" aria-pressed="false">Novos</button>
+    <select id="gen" aria-label="Gênero"></select>
+    <button type="button" class="chip" data-x="limpar">Limpar</button>
   </div>
   <div class="bar" id="cats" hidden style="padding-top:0"></div>
   <main id="grid"></main>
@@ -229,6 +246,29 @@ const SEC={},PROP={};
 const ROLO=5,MAXC=6,COLS0=3,LINHAS={1:6,2:5,3:3,4:3,5:3,6:3},pagDe=n=>n*LINHAS[n]; // grade = colunas x linhas (6x3,5x3,4x3,3x3,2x5,1x6); começa em 3x3
 const st={};
 let jogos=[],filtro="todos",catF="todas",atual=null,CATS=[];
+const FX={ptbr:false,video:false,novo:false,gen:""};
+let NOVOS=new Set();
+// Jogo é "NOVO" por 7 dias a partir da primeira vez que este navegador o vê; na 1ª visita nada é marcado
+function marcarNovos(){
+  try{
+    const ant=JSON.parse(localStorage.getItem("vistos")||"null"),agora=Date.now(),atualz={};
+    jogos.forEach(j=>{const t=ant?(ant[j.id]??agora):0;atualz[j.id]=t;if(t&&agora-t<6048e5)NOVOS.add(j.id)});
+    localStorage.setItem("vistos",JSON.stringify({...ant,...atualz}));
+  }catch(e){}
+}
+function montarFiltros(){
+  const g=[...new Set(jogos.map(j=>j.genero).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt"));
+  $("gen").innerHTML='<option value="">Todos os gêneros</option>'+g.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
+  $("gen").hidden=!g.length;
+  document.querySelector('[data-x="novo"]').hidden=!NOVOS.size;
+}
+const passa=j=>(!FX.ptbr||j.ptbr)&&(!FX.video||j.video)&&(!FX.novo||NOVOS.has(j.id))&&(!FX.gen||j.genero===FX.gen);
+const nFiltros=()=>[FX.ptbr,FX.video,FX.novo,FX.gen].filter(Boolean).length;
+function aplicarFiltros(){
+  const n=nFiltros();$("fbt").textContent=n?`Filtros (${n})`:"Filtros";
+  document.querySelectorAll("#fil [data-x]:not([data-x=limpar])").forEach(b=>b.setAttribute("aria-pressed",FX[b.dataset.x]));
+  $("gen").value=FX.gen;Object.values(st).forEach(x=>x.p=0);render();
+}
 const catDe=j=>(j&&j.categoria&&j.categoria!=="jogos")?j.categoria:"";
 const catNome=id=>(CATS.find(c=>c.id===id)||{nome:id}).nome;
 const $=id=>document.getElementById(id);
@@ -251,7 +291,7 @@ function aplicarCons(lista){
 aplicarCons(CONS_PADRAO);
 const cfgP=fetch("config.json?"+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})).then(aplicarCfg);
 function abrirLink(){const id=new URLSearchParams(location.search).get("jogo");if(id){const j=jogos.find(x=>x.id===id);if(j)abrir(j)}}
-fetch("jogos.json?"+Date.now()).then(r=>r.json()).then(d=>{jogos=d.filter(j=>!j.oculto);render();return cfgP}).then(abrirLink).catch(()=>{$("grid").innerHTML='<p class="vazio">Não foi possível carregar jogos.json.</p>'});
+fetch("jogos.json?"+Date.now()).then(r=>r.json()).then(d=>{jogos=d.filter(j=>!j.oculto);marcarNovos();montarFiltros();render();return cfgP}).then(abrirLink).catch(()=>{$("grid").innerHTML='<p class="vazio">Não foi possível carregar jogos.json.</p>'});
 
 function iniciarLike(gc){
   const b=$("lk");if(!b||b.dataset.on)return;b.dataset.on="1";
@@ -299,7 +339,7 @@ function aplicarCfg(c){
 }
 function capa(j){return j.capa?`<img src="${esc(j.capa)}" alt="Capa de ${esc(j.titulo)}" loading="lazy" onerror="this.outerHTML='<div class=ph><span>SEM CAPA</span></div>'">`:`<div class="ph"><span>SEM CAPA</span></div>`}
 
-function card(j,c){return `<button class="g" style="--c:var(--${c})" data-id="${esc(j.id)}"><span class="cv">${j.popular?'<i class="star" title="Popular" aria-hidden="true">★</i>':""}${j.video?'<i class="vd" title="Vídeo demo" aria-label="Vídeo demo">▶️</i>':""}${j.ptbr?'<svg class="br" viewBox="0 0 20 14" title="PT-BR" aria-label="Em português do Brasil"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.6 18.2 7 10 12.4 1.8 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/><path d="M7 6.2q3-.9 6 .9" stroke="#fff" stroke-width=".55" fill="none"/></svg>':""}${mk(j)}${capa(j)}</span><b>${esc(j.titulo)}</b>${j.genero?`<em>${esc(j.genero)}</em>`:""}</button>`}
+function card(j,c){return `<button class="g" style="--c:var(--${c})" data-id="${esc(j.id)}"><span class="cv">${j.popular?'<i class="star" title="Popular" aria-hidden="true">★</i>':""}${j.video?'<i class="vd" title="Vídeo demo" aria-label="Vídeo demo">▶️</i>':""}${j.ptbr?'<svg class="br" viewBox="0 0 20 14" title="PT-BR" aria-label="Em português do Brasil"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.6 18.2 7 10 12.4 1.8 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/><path d="M7 6.2q3-.9 6 .9" stroke="#fff" stroke-width=".55" fill="none"/></svg>':""}${mk(j)}${NOVOS.has(j.id)?'<i class="nv">NOVO</i>':""}${capa(j)}</span><b>${esc(j.titulo)}</b>${j.genero?`<em>${esc(j.genero)}</em>`:""}</button>`}
 
 function renderCats(){
   const e=$("cats");e.hidden=CATS.length<1;
@@ -320,9 +360,9 @@ function barraOrd(c){
 }
 function render(){
   const q=$("q").value.trim().toLowerCase();
-  const forc=!!q||filtro!=="todos"||catF!=="todas";
+  const forc=!!q||filtro!=="todos"||catF!=="todas"||nFiltros()>0;
   const html=Object.keys(SEC).filter(c=>filtro==="todos"||filtro===c).map(c=>{
-    const l=jogos.filter(j=>j.console===c&&(catF==="todas"||catDe(j)===catF)&&j.titulo.toLowerCase().includes(q));
+    const l=jogos.filter(j=>j.console===c&&(catF==="todas"||catDe(j)===catF)&&j.titulo.toLowerCase().includes(q)&&passa(j));
     if(!l.length)return"";
     ordenar(l,st[c].ord);
     const ex=forc||st[c].ex;
@@ -365,6 +405,22 @@ function mudarCols(c,d){
 }
 
 $("q").oninput=render;
+$("fbt").onclick=()=>{const f=$("fil");f.hidden=!f.hidden;$("fbt").setAttribute("aria-expanded",!f.hidden)};
+$("fil").onclick=e=>{const b=e.target.closest("[data-x]");if(!b)return;const k=b.dataset.x;if(k==="limpar")Object.assign(FX,{ptbr:false,video:false,novo:false,gen:""});else FX[k]=!FX[k];aplicarFiltros()};
+$("gen").onchange=e=>{FX.gen=e.target.value;aplicarFiltros()};
+
+// Instalar como app
+let pedido=null;
+const noApp=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(ios&&!noApp)$("inst").hidden=false;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();pedido=e;$("inst").hidden=false});
+addEventListener("appinstalled",()=>$("inst").hidden=true);
+$("inst").onclick=async()=>{
+  if(pedido){pedido.prompt();await pedido.userChoice;pedido=null;$("inst").hidden=true}
+  else alert("No iPhone ou iPad: toque em Compartilhar e depois em \"Adicionar à Tela de Início\".");
+};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 document.querySelector(".bar").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;filtro=b.dataset.f;document.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));render()};
 $("cats").onclick=e=>{const b=e.target.closest("[data-cat]");if(!b)return;catF=b.dataset.cat;renderCats();render()};
 $("grid").onclick=e=>{
