@@ -920,5 +920,16 @@
     "senha": "jogostraduzidos.com",
     "descricao": "Acompanhe o cabo Frank Keegan da 82ª Divisão Aerotransportada em missões críticas pela Europa durante a Segunda Guerra Mundial. O jogo foca em combates intensos com saltos de paraquedas no início de cada fase.",
     "capa": "capas/ps2/medal-of-honor-vanguard-pt-br.jpg"
+  },
+  {
+    "id": "shadow-the-hedgehog-sles-ps2",
+    "titulo": "Shadow The Hedgehog (SLES)",
+    "console": "ps2",
+    "popular": false,
+    "genero": "Plataforma / Ação",
+    "ano": "2005",
+    "link": "https://4br.me/w49eoCK0B7",
+    "descricao": "Assuma o controle de Shadow em uma aventura sombria onde você escolhe seguir o caminho do herói, do vilão ou neutro. O jogo apresenta tiroteios, veículos e múltiplos finais que revelam o passado misterioso do ouriço.",
+    "capa": "capas/ps2/shadow-the-hedgehog-sles.jpg"
   }
 ]
