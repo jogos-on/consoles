@@ -158,6 +158,12 @@ gemini-2.5-flash-lite</textarea></label>
   <input id="enc_rf" type="file" accept="application/json,.json" hidden>
 </details>
 
+<details id="pdfx"><summary>📄 Exportar lista em PDF</summary>
+  <p style="color:var(--mu);margin:6px 0">Tabela com todos os jogos em ordem alfabética, logo e link do catálogo no topo. O PDF é gerado neste navegador e os links ficam clicáveis.</p>
+  <button onclick="exportarPdf(true)">📄 PDF com links diretos</button><button class="s" onclick="exportarPdf(false)">📄 PDF sem links diretos</button>
+  <div id="pdf_st" style="color:var(--mu);font-size:.88rem;margin-top:10px"></div>
+</details>
+
 <details id="pg"><summary>⚙️ Configurações da página</summary>
   <label>Título, linha 1<input id="t1" placeholder="Catálogo"></label>
   <label>Título, linha 2 (em dourado)<input id="t2" placeholder="de jogos"></label>
@@ -788,6 +794,85 @@ async function aplicarLote(){
     if(shw==="0")j.oculto=true;else if(shw==="1")delete j.oculto;
   });
   if(await publicar()&&selMode)modoSel();else lista();
+}
+
+// ===== Exportar PDF (tabela alfabética: jogo, link direto, link encurtado) =====
+function carregarScript(src){return new Promise((ok,er)=>{const t=document.createElement("script");t.src=src;t.onload=ok;t.onerror=()=>er(new Error("Não consegui carregar "+src+". Verifique a internet."));document.head.appendChild(t)})}
+async function pdfLibs(){
+  if(!window.jspdf)await carregarScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  if(!(window.jspdf&&window.jspdf.jsPDF.API.autoTable))await carregarScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js");
+}
+// a fonte padrão do PDF só tem Latin-1: troca o que ficar fora por equivalente simples
+function pdfTxt(t){
+  return String(t||"").replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014]/g,"-").replace(/\u2026/g,"...")
+    .replace(/[^\u0020-\u007E\u00A0-\u00FF]/g,c=>{const d=c.normalize("NFD").replace(/[\u0300-\u036f]/g,"");return /^[\u0020-\u007E]+$/.test(d)?d:""}).trim();
+}
+function logoPng(){
+  return new Promise(res=>{
+    const l=document.querySelector('link[rel=icon]');if(!l)return res(null);
+    const img=new Image();
+    img.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=256;c.getContext("2d").drawImage(img,0,0,256,256);res(c.toDataURL("image/png"))}catch(e){res(null)}};
+    img.onerror=()=>res(null);img.src=l.href;
+  });
+}
+async function exportarPdf(comDiretos){
+  const st=$("pdf_st");
+  if(!jogos.length){st.textContent="Não há jogos para exportar.";return aviso("Não há jogos para exportar.")}
+  st.textContent="Gerando PDF...";
+  try{
+    await pdfLibs();
+    const logo=await logoPng();
+    const {jsPDF}=window.jspdf;
+    const doc=new jsPDF({orientation:comDiretos?"landscape":"portrait",unit:"pt",format:"a4"});
+    const W=doc.internal.pageSize.getWidth(),M=36;
+    const catUrl=SITE_BASE+"/";
+    const t1=pdfTxt(CFG&&CFG.titulo1||"Catálogo"),t2=pdfTxt(CFG&&CFG.titulo2||"de jogos");
+    // ordem alfabética (ignora acentos e maiúsculas)
+    const ord=[...jogos].sort((a,b)=>String(a.titulo).localeCompare(String(b.titulo),"pt",{sensitivity:"base",numeric:true}));
+    const linhas=ord.map(j=>{
+      const curto=ehCurto(j)?String(j.link||""):"";
+      const direto=ehCurto(j)?(linkOriginal(j)&&!ehCurtoUrl(linkOriginal(j))?linkOriginal(j):""):String(j.link||"");
+      return {nome:pdfTxt(j.titulo),direto,curto};
+    });
+    const semCurto=linhas.filter(l=>!l.curto).length;
+    // cabeçalho
+    let x=M;
+    if(logo){doc.addImage(logo,"PNG",M,M-6,44,44);x=M+56}
+    doc.setFont("helvetica","bold");doc.setFontSize(20);doc.setTextColor(20,24,40);
+    doc.text((t1+" "+t2).trim(),x,M+14);
+    doc.setFont("helvetica","normal");doc.setFontSize(11);doc.setTextColor(40,90,200);
+    doc.textWithLink(catUrl,x,M+32,{url:catUrl});
+    doc.setFontSize(9);doc.setTextColor(120);
+    doc.text(linhas.length+" jogos · gerado em "+new Date().toLocaleDateString("pt-BR"),W-M,M+14,{align:"right"});
+    doc.setDrawColor(232,185,35);doc.setLineWidth(1.5);doc.line(M,M+46,W-M,M+46);
+    // tabela
+    const head=comDiretos?[["Jogo","Link direto","Link encurtado"]]:[["Jogo","Link encurtado"]];
+    const body=linhas.map(l=>comDiretos?[l.nome,l.direto||"-",l.curto||"-"]:[l.nome,l.curto||"-"]);
+    const linkCol=comDiretos?[1,2]:[1];
+    const largura=W-2*M;
+    const colStyles=comDiretos?{0:{cellWidth:largura*.26},1:{cellWidth:largura*.46},2:{cellWidth:largura*.28}}:{0:{cellWidth:largura*.55},1:{cellWidth:largura*.45}};
+    doc.autoTable({
+      head,body,startY:M+58,margin:{left:M,right:M,bottom:36},theme:"grid",
+      styles:{font:"helvetica",fontSize:8.5,cellPadding:4,overflow:"linebreak",lineColor:[215,220,232],lineWidth:.5,textColor:[25,30,50]},
+      headStyles:{fillColor:[14,20,40],textColor:[232,185,35],fontStyle:"bold"},
+      alternateRowStyles:{fillColor:[246,248,252]},
+      columnStyles:colStyles,
+      didParseCell:d=>{if(d.section==="body"&&linkCol.includes(d.column.index)&&d.cell.raw!=="-")d.cell.styles.textColor=[40,90,200]},
+      didDrawCell:d=>{
+        if(d.section!=="body"||!linkCol.includes(d.column.index))return;
+        const l=linhas[d.row.index];const url=comDiretos?(d.column.index===1?l.direto:l.curto):l.curto;
+        if(url)doc.link(d.cell.x,d.cell.y,d.cell.width,d.cell.height,{url});
+      },
+      didDrawPage:()=>{
+        const n=doc.internal.getCurrentPageInfo().pageNumber;
+        doc.setFontSize(8);doc.setTextColor(140);doc.setFont("helvetica","normal");
+        doc.text("Página "+n,W-M,doc.internal.pageSize.getHeight()-18,{align:"right"});
+      }
+    });
+    const nomeArq="catalogo-jogos"+(comDiretos?"-com-links-diretos":"-sem-links-diretos")+".pdf";
+    doc.save(nomeArq);
+    st.textContent="✔ "+nomeArq+" gerado ("+linhas.length+" jogos"+(semCurto?" · "+semCurto+" sem link encurtado":"")+").";
+  }catch(e){st.textContent="Falha ao gerar o PDF: "+e.message;aviso("Falha ao gerar o PDF: "+e.message)}
 }
 // ===== Textos prontos para postar no YouTube =====
 const SITE_BASE="https://jogos-on.github.io/consoles";
