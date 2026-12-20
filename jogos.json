@@ -931,5 +931,17 @@
     "link": "https://4br.me/w49eoCK0B7",
     "descricao": "Assuma o controle de Shadow em uma aventura sombria onde você escolhe seguir o caminho do herói, do vilão ou neutro. O jogo apresenta tiroteios, veículos e múltiplos finais que revelam o passado misterioso do ouriço.",
     "capa": "capas/ps2/shadow-the-hedgehog-sles.jpg"
+  },
+  {
+    "id": "darkwatch-pt-br-ps2",
+    "titulo": "Darkwatch (PT BR)",
+    "console": "ps2",
+    "popular": false,
+    "ptbr": true,
+    "genero": "",
+    "ano": "2005",
+    "link": "https://4br.me/2PMozm",
+    "descricao": "O jogo mistura os gêneros de western, horror, e steampunk, e conta a história de Jericho Cross, um pistoleiro fora da lei do Velho Oeste que foi transformado em um vampiro e então recrutado à força por uma organização secreta que caça monstros para lutar contra forças sobrenaturais. O sistema de jogabilidade de Darkwatch é uma reminiscência de Halo: Combat Evolved.",
+    "capa": "capas/ps2/darkwatch-pt-br.jpg"
   }
 ]
