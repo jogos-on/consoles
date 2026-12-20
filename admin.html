@@ -860,8 +860,8 @@ async function exportarPdf(comDiretos){
       didParseCell:d=>{if(d.section==="body"&&linkCol.includes(d.column.index)&&d.cell.raw!=="-")d.cell.styles.textColor=[40,90,200]},
       didDrawCell:d=>{
         if(d.section!=="body"||!linkCol.includes(d.column.index))return;
-        const l=linhas[d.row.index];const url=comDiretos?(d.column.index===1?l.direto:l.curto):l.curto;
-        if(url)doc.link(d.cell.x,d.cell.y,d.cell.width,d.cell.height,{url});
+        const url=String(Array.isArray(d.cell.raw)?d.cell.raw.join(""):(d.cell.raw||"")).trim();
+        if(/^https?:\/\//i.test(url))doc.link(d.cell.x,d.cell.y,d.cell.width,d.cell.height,{url});
       },
       didDrawPage:()=>{
         const n=doc.internal.getCurrentPageInfo().pageNumber;
