@@ -182,6 +182,12 @@ gemini-2.5-flash-lite</textarea></label>
   <img id="hp" alt="" style="max-width:100%;max-height:140px;margin-top:8px;display:none">
   <label style="display:flex;gap:8px;align-items:center;color:var(--fg)"><input id="hrm" type="checkbox" style="width:auto"> Remover a imagem do topo</label>
   <button onclick="salvarPagina()">Salvar e publicar configurações</button>
+  <hr style="border:0;border-top:1px solid var(--bd);margin:18px 0 6px">
+  <div class="bt" style="font-size:1.05rem">💾 Backup das configurações</div>
+  <p style="color:var(--mu);margin:6px 0">Exporta tudo o que está salvo neste navegador (conexão com o GitHub, chaves de API, token e links do encurtador, links originais dos jogos) mais uma cópia da lista de jogos e das configurações do site. Importe em outro aparelho para continuar de onde parou. O arquivo contém suas chaves: <b>guarde em local privado</b> e não envie ao repositório.</p>
+  <button onclick="exportarConfig()">⬇️ Exportar configurações</button><button class="s" onclick="$('cfg_rf').click()">⬆️ Importar configurações</button>
+  <input id="cfg_rf" type="file" accept="application/json,.json" hidden>
+  <div id="cfg_st" style="color:var(--mu);font-size:.88rem;margin-top:10px"></div>
 </details>
 
 <details id="vs"><summary>📈 Visitas do site</summary>
@@ -309,6 +315,10 @@ gemini-2.5-flash-lite</textarea></label>
 <script>
 const $=id=>document.getElementById(id);
 let jogos=[],edit=null,C=JSON.parse(localStorage.getItem("cfg")||"{}");
+// cópia pendente vinda de "Importar configurações" (aplicada uma vez, após o recarregamento)
+let SNAP=null,SNAPJ=false,SNAPC=false;
+try{SNAP=JSON.parse(sessionStorage.getItem("snapPend")||"null")}catch(e){SNAP=null}
+function snapFim(){if(SNAPJ&&SNAPC){try{sessionStorage.removeItem("snapPend")}catch(e){}}}
 // ===== Encurtador (EncurtaNet): token e links originais ficam só no localStorage deste navegador =====
 let ENC={},LK={};
 try{ENC=JSON.parse(localStorage.getItem("enc1")||"{}")||{}}catch(e){ENC={}}
@@ -475,7 +485,7 @@ if(!C.token)$("cfg").open=true;
 function aviso(t){const m=$("msg");m.textContent=t;m.style.display="block";clearTimeout(aviso.t);aviso.t=setTimeout(()=>m.style.display="none",/GitHub|Falha|Erro|Preencha|Informe|não|Atenção|CORS|teste/i.test(t)?20000:5000)}
 function salvarConexao(){C={user:$("user").value.trim(),repo:$("repo").value.trim(),branch:$("branch").value.trim()||"main",token:$("token").value.trim(),akey:$("akey").value.trim(),gmodel:$("gmodel").value.trim()};localStorage.setItem("cfg",JSON.stringify(C));aviso("Conexão salva neste navegador.")}
 
-fetch("jogos.json?"+Date.now()).then(r=>r.ok?r.json():[]).then(d=>{jogos=d;iniciarConsoles();iniciarCats();lista();thAquecer()}).catch(()=>lista());
+fetch("jogos.json?"+Date.now()).then(r=>r.ok?r.json():[]).then(d=>{jogos=d;if(SNAP&&Array.isArray(SNAP.jogos)){jogos=SNAP.jogos;jogosMudou=true}SNAPJ=true;snapFim();iniciarConsoles();iniciarCats();lista();thAquecer()}).catch(()=>{if(SNAP&&Array.isArray(SNAP.jogos)){jogos=SNAP.jogos;jogosMudou=true}SNAPJ=true;snapFim();lista()});
 
 const REDES_TIPOS=[["📸","Instagram"],["🎵","TikTok"],["▶️","YouTube"],["💬","Discord"],["✈️","Telegram"],["🟢","WhatsApp"],["📘","Facebook"],["✖️","X"],["🟣","Twitch"],["🐙","GitHub"],["🌐","Site"],["🔗","Outro"]];
 let REDES=[];
@@ -919,6 +929,42 @@ async function exportarPdf(comDiretos){
     st.textContent="✔ "+nomeArq+" gerado ("+linhas.length+" jogos"+(semCurto?" · "+semCurto+" sem link encurtado":"")+").";
   }catch(e){st.textContent="Falha ao gerar o PDF: "+e.message;aviso("Falha ao gerar o PDF: "+e.message)}
 }
+
+// ===== Backup: exportar / importar tudo o que está salvo neste navegador =====
+function exportarConfig(){
+  const st=$("cfg_st");
+  try{
+    const ls={};
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(TH_K))continue;ls[k]=localStorage.getItem(k)}
+    const dados={app:"catalogo-admin",versao:1,data:new Date().toISOString(),ls,catalogo:{jogos,config:CFG}};
+    const blob=new Blob([JSON.stringify(dados,null,2)],{type:"application/json"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+    a.download="backup-admin-catalogo-"+new Date().toISOString().slice(0,10)+".json";
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    st.textContent="✔ Exportado: "+Object.keys(ls).length+" item(ns) do navegador e "+jogos.length+" jogo(s). Guarde o arquivo em local privado.";
+  }catch(e){st.textContent="Falha ao exportar: "+e.message;aviso("Falha ao exportar: "+e.message)}
+}
+$("cfg_rf").onchange=async()=>{
+  const st=$("cfg_st"),f=$("cfg_rf").files[0];$("cfg_rf").value="";
+  if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(!d||d.app!=="catalogo-admin"||!d.ls||typeof d.ls!=="object")throw new Error("este não é um backup do admin do catálogo.");
+    const chaves=Object.keys(d.ls);
+    const tem=d.catalogo&&Array.isArray(d.catalogo.jogos);
+    if(!confirm("Importar "+chaves.length+" item(ns) de configuração? Eles substituem os salvos neste navegador (os links originais dos jogos são mesclados)."))return;
+    const restaura=tem&&confirm("O backup também tem a lista de "+d.catalogo.jogos.length+" jogo(s) e as configurações do site. Restaurar isso no editor?\n\nNada vai para o GitHub até você publicar. Toque em Cancelar para manter os jogos que estão no site agora.");
+    chaves.forEach(k=>{
+      if(k.startsWith(TH_K))return;
+      let v=d.ls[k];
+      if(k==="links1"){try{v=JSON.stringify({...JSON.parse(localStorage.getItem("links1")||"{}"),...JSON.parse(v)})}catch(e){}}
+      localStorage.setItem(k,v);
+    });
+    if(restaura)sessionStorage.setItem("snapPend",JSON.stringify(d.catalogo));
+    st.textContent="✔ Importado. Recarregando...";
+    setTimeout(()=>location.reload(),600);
+  }catch(e){st.textContent="Falha ao importar: "+e.message;aviso("Falha ao importar: "+e.message)}
+};
 // ===== Textos prontos para postar no YouTube =====
 const SITE_BASE="https://jogos-on.github.io/consoles";
 const ehDisco=c=>/ps1|ps2|ps3|psx|playstation|psp|dreamcast|gamecube|wii|saturn|sega ?cd|3do|xbox/.test(norm((c.id||"")+" "+(c.nome||"")));
@@ -1410,7 +1456,7 @@ async function adicionarLote(pub){
 try{localStorage.setItem("skipgc","t")}catch(e){}
 let CFG={};
 (C.token&&C.user&&C.repo?cfgRepo().catch(()=>null):Promise.resolve(null)).then(x=>x||fetch("config.json?"+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({}))).then(c=>{
-  CFG=c||{};CONS=consDe(CFG);iniciarConsoles();
+  CFG=(SNAP&&SNAP.config&&typeof SNAP.config==="object")?SNAP.config:(c||{});SNAPC=true;snapFim();CONS=consDe(CFG);iniciarConsoles();
   if(Array.isArray(CFG.categorias))CATS=CFG.categorias.filter(x=>x&&x.id&&x.id!=="jogos")
   iniciarCats();lista();
   $("t1").value=CFG.titulo1||"Catálogo";$("t2").value=CFG.titulo2||"de jogos";$("st").value=CFG.subtitulo||"Reviva grandes clássicos!";
