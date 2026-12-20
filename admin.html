@@ -886,7 +886,7 @@ async function exportarPdf(comDiretos){
       jogos.filter(j=>j.console===c.id).sort((a,b)=>String(a.titulo).localeCompare(String(b.titulo),"pt",{sensitivity:"base",numeric:true})).forEach(j=>{
         const curto=ehCurto(j)?String(j.link||""):"";
         const direto=ehCurto(j)?(linkOriginal(j)&&!ehCurtoUrl(linkOriginal(j))?linkOriginal(j):""):String(j.link||"");
-        linhas.push({console:pdfTxt(conNome(c.id)),nome:pdfTxt(j.titulo),direto,curto});
+        linhas.push({console:pdfTxt(conNome(c.id)),nome:pdfTxt(j.titulo),direto,curto,senha:String(j.senha||"").trim()});
       });
     });
     const semCurto=linhas.filter(l=>!l.curto).length;
@@ -901,18 +901,35 @@ async function exportarPdf(comDiretos){
     doc.text(linhas.length+" jogos · gerado em "+new Date().toLocaleDateString("pt-BR"),W-M,M+14,{align:"right"});
     doc.setDrawColor(232,185,35);doc.setLineWidth(1.5);doc.line(M,M+46,W-M,M+46);
     // tabela
-    const head=comDiretos?[["Console","Jogo","Link direto","Link encurtado"]]:[["Console","Jogo","Link encurtado"]];
-    const body=linhas.map(l=>comDiretos?[l.console,l.nome,l.direto||"-",l.curto||"-"]:[l.console,l.nome,l.curto||"-"]);
+    const head=comDiretos?[["Console","Jogo","Link direto","Link encurtado","Senha"]]:[["Console","Jogo","Link encurtado","Senha"]];
+    const body=linhas.map(l=>comDiretos?[l.console,l.nome,l.direto||"-",l.curto||"-",l.senha||"-"]:[l.console,l.nome,l.curto||"-",l.senha||"-"]);
     const linkCol=comDiretos?[2,3]:[2];
     const largura=W-2*M;
-    const colStyles=comDiretos?{0:{cellWidth:largura*.11,fontStyle:"bold"},1:{cellWidth:largura*.25},2:{cellWidth:largura*.38},3:{cellWidth:largura*.26}}:{0:{cellWidth:largura*.17,fontStyle:"bold"},1:{cellWidth:largura*.41},2:{cellWidth:largura*.42}};
+    // larguras automáticas: colunas curtas se ajustam ao conteúdo; o link direto (longo) fica com o espaço que sobrar
+    const FS=8.5,PAD=8+6;
+    const mede=(txts,bold,tit)=>{doc.setFont("helvetica",bold?"bold":"normal");doc.setFontSize(FS);const m=Math.max(...txts.map(t=>doc.getTextWidth(String(t))),0);doc.setFont("helvetica","bold");const h=doc.getTextWidth(tit);return Math.ceil(Math.max(m,h)+PAD)};
+    const wCon=mede(body.map(r=>r[0]),true,"Console");
+    const wCur=mede(body.map(r=>r[comDiretos?3:2]),false,"Link encurtado");
+    const wSen=Math.min(largura*.2,mede(body.map(r=>r[body[0].length-1]),false,"Senha"));
+    const wNom=mede(body.map(r=>r[1]),false,"Jogo");
+    let wJog,wDir=0;
+    if(comDiretos){
+      const livre=largura-wCon-wCur-wSen;
+      wJog=Math.min(wNom,livre*.32);          // título longo quebra em mais de uma linha
+      wDir=livre-wJog;                        // o link direto usa o resto
+    }else{
+      wJog=largura-wCon-wCur-wSen;            // sem links diretos, o nome do jogo usa o resto
+    }
+    const colStyles=comDiretos
+      ?{0:{cellWidth:wCon,halign:"center",valign:"middle",fontStyle:"bold"},1:{cellWidth:wJog,halign:"left",valign:"middle"},2:{cellWidth:wDir,valign:"middle"},3:{cellWidth:wCur,valign:"middle"},4:{cellWidth:wSen,valign:"middle"}}
+      :{0:{cellWidth:wCon,halign:"center",valign:"middle",fontStyle:"bold"},1:{cellWidth:wJog,halign:"left",valign:"middle"},2:{cellWidth:wCur,valign:"middle"},3:{cellWidth:wSen,valign:"middle"}};
     doc.autoTable({
       head,body,startY:M+58,margin:{left:M,right:M,bottom:36},theme:"grid",
-      styles:{font:"helvetica",fontSize:8.5,cellPadding:4,overflow:"linebreak",lineColor:[215,220,232],lineWidth:.5,textColor:[25,30,50]},
+      styles:{font:"helvetica",fontSize:FS,cellPadding:4,valign:"middle",overflow:"linebreak",lineColor:[215,220,232],lineWidth:.5,textColor:[25,30,50]},
       headStyles:{fillColor:[14,20,40],textColor:[232,185,35],fontStyle:"bold"},
       alternateRowStyles:{fillColor:[246,248,252]},
       columnStyles:colStyles,
-      didParseCell:d=>{if(d.section==="body"&&linkCol.includes(d.column.index)&&d.cell.raw!=="-")d.cell.styles.textColor=[40,90,200]},
+      didParseCell:d=>{if(d.section==="head"&&d.column.index===0)d.cell.styles.halign="center";if(d.section==="body"&&linkCol.includes(d.column.index)&&d.cell.raw!=="-")d.cell.styles.textColor=[40,90,200]},
       didDrawCell:d=>{
         if(d.section!=="body"||!linkCol.includes(d.column.index))return;
         const url=String(Array.isArray(d.cell.raw)?d.cell.raw.join(""):(d.cell.raw||"")).trim();
