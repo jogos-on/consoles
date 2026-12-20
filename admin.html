@@ -129,11 +129,64 @@ body.sel{padding-bottom:96px}body.sel #msg{bottom:80px}
 .pdfc span{display:block;padding:8px 14px;border:1px solid var(--bd);border-radius:999px;background:#080d1d;color:var(--fg);font-size:.95rem;cursor:pointer;user-select:none}
 .pdfc input:checked+span{background:var(--gold);border-color:var(--gold);color:#111;font-weight:700}
 .pdfc input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ===== Versão computador (≥1024px): menu lateral + painel da aba aberta ao lado ===== */
+#pcnav,.site,.home,.logo{display:none}
+@media (min-width:768px) and (max-width:1023px){
+  body{max-width:900px}
+}
+@media (min-width:1024px){
+  body{max-width:none;margin:0;padding:0;display:grid;grid-template-columns:330px minmax(0,1fr);grid-template-rows:auto auto 1fr;align-items:start;min-height:100vh;font-size:15.5px;background-attachment:fixed}
+  body::before{content:"";grid-column:1;grid-row:1/4;align-self:start;position:sticky;top:0;height:100vh;background:linear-gradient(180deg,#0b1226,#080c1a);border-right:1px solid var(--bd)}
+  body>.top{display:contents}
+  .top>div:first-child{grid-column:1;grid-row:1;z-index:1;display:flex;align-items:center;gap:12px;padding:20px 20px 12px;align-self:stretch}
+  .logo{display:block;width:56px;height:56px;flex:none;border-radius:14px}
+  .top small{display:block;letter-spacing:.14em;font-size:.8rem}
+  h1{font-size:1.9rem;line-height:.95}
+  .rt{grid-column:2;grid-row:1;z-index:1;flex-direction:row;align-items:center;justify-content:flex-end;gap:16px;padding:18px 28px 14px;border-bottom:1px solid var(--bd);background:#070a14cc;backdrop-filter:blur(6px)}
+  .site{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0;padding:12px 18px;border:1px solid var(--bd);border-radius:999px;background:#0e1428;color:var(--fg);text-decoration:none;font-size:1.15rem;overflow:hidden}
+  .site svg{width:30px;height:30px;flex:none;fill:#fff}
+  .site span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .home{display:flex;align-items:center;padding-left:16px;border-left:1px solid var(--bd);color:#fff}
+  .home svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
+  .vtop{margin:0}
+  /* menu lateral */
+  #pcnav{display:flex;flex-direction:column;gap:8px;grid-column:1;grid-row:2/4;z-index:1;position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);overflow-y:auto;padding:4px 16px 16px;scrollbar-width:thin;scrollbar-color:var(--bd) transparent}
+  #pcnav button{margin:0;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:12px;background:linear-gradient(180deg,#131b38,#0c1124);border:1px solid var(--bd);box-shadow:none;color:var(--fg);font:700 1.05rem "Barlow Condensed",Barlow,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-align:left}
+  #pcnav button:hover{border-color:#34406b}
+  #pcnav button i{font-style:normal;color:var(--gold);flex:none}
+  #pcnav button.on{border-color:#2b6fe0;background:linear-gradient(180deg,#16275a,#0e1a40);box-shadow:0 0 0 1px #2b6fe055,0 6px 18px #0006}
+  /* painel da aba aberta */
+  .pc-l,.pc-r{display:contents}
+  .cta{grid-column:2;grid-row:2;z-index:1;margin:20px 28px 0;width:auto}
+  .panel{grid-column:2;grid-row:3;z-index:1;margin:20px 28px 40px;display:none;padding:20px 22px}
+  .panel.on{display:block;border-color:#2b6fe0;box-shadow:0 0 0 1px #2b6fe044,0 12px 34px #0008}
+  details.panel>summary{pointer-events:none;font-size:1.6rem;padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid #2b6fe0}
+  details.panel>summary::after{display:none}
+  .box.panel>.bt{display:block;font-size:1.6rem;padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid #2b6fe0}
+  /* formulário de jogo: campos curtos lado a lado */
+  #nj label:has(#genero),#nj label:has(#ano),#nj label:has(#senha),#nj label:has(#video){display:inline-block;vertical-align:top;width:calc(50% - 10px)}
+  #nj label:has(#genero),#nj label:has(#senha){margin-right:16px}
+  #nj .acts{margin-top:6px}
+  #nj .acts button{margin-top:12px}
+  .flt{display:flex;flex-wrap:wrap;gap:8px}
+  .flt input{flex:2 1 220px}.flt select{flex:1 1 150px}
+  .it{padding:8px 12px}
+  .it img{width:42px;height:42px}
+  .it .tt b{font-size:1rem}
+  #msg{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;width:min(620px,90vw)}
+  body.sel #msg{bottom:90px}
+  #fab{display:none}
+  #selFab{bottom:24px}
+  dialog{width:min(620px,92vw)}
+}
 </style>
 </head>
 <body>
-<header class="top"><div><small>🎮 PAINEL</small><h1>Admin<span>do Catálogo</span></h1></div>
-<div class="rt"><div class="vtop" style="display:none"><span style="display:none">📈 <b id="tvn">—</b></span><span style="display:none">👍 <b id="tvl">—</b></span></div><div class="stats"><div><b id="sTot">0</b><small>jogos</small></div><div><b id="sSem">0</b><small>sem capa</small></div></div></div></header>
+<header class="top"><div><img class="logo" id="pcLogo" alt=""><div><small>🎮 PAINEL</small><h1>Admin<span>do Catálogo</span></h1></div></div>
+<div class="rt"><a class="site" id="pcSite" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span id="pcSiteT"></span></a><div class="vtop" style="display:none"><span style="display:none">📈 <b id="tvn">—</b></span><span style="display:none">👍 <b id="tvl">—</b></span></div><div class="stats"><div><b id="sTot">0</b><small>jogos</small></div><div><b id="sSem">0</b><small>sem capa</small></div></div><a class="home" id="pcHome" target="_blank" rel="noopener" title="Abrir o site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 3l9 8.5M5.5 9.5V21h13V9.5M10 21v-6h4v6"/></svg></a></div></header>
+<nav id="pcnav" aria-label="Seções do painel"></nav>
+<div class="pc-l">
 <button class="cta" id="capasBtn" onclick="abrirCapas()">🖼️ Completar capas</button>
 
 <details id="cfg"><summary>🔌 Conexão com o GitHub</summary>
@@ -248,6 +301,8 @@ gemini-2.5-flash-lite</textarea></label>
 
 
 
+</div>
+<div class="pc-r">
 <details id="nj"><summary><span id="ft">Novo jogo</span></summary>
   <label>Título<input id="titulo"></label>
   <div class="lbl">Console</div><select id="console" hidden></select><div class="chips" id="ch-console"></div>
@@ -264,10 +319,10 @@ gemini-2.5-flash-lite</textarea></label>
   <label style="display:flex;gap:8px;align-items:center;color:var(--fg)"><input id="oculto" type="checkbox" style="width:auto"> Ocultar no site (não aparece no catálogo)</label>
   <div id="capaInfo"><div id="capaWrap"><img id="capaPrev" alt="" style="display:none"><div id="capaPh"><span>Sem capa</span></div><svg id="capaFlag" class="br" viewBox="0 0 20 14" aria-label="PT-BR"><rect width="20" height="14" fill="#009c3b"/><path d="M10 1.6 18.2 7 10 12.4 1.8 7z" fill="#ffdf00"/><circle cx="10" cy="7" r="3.1" fill="#002776"/><path d="M7 6.2q3-.9 6 .9" stroke="#fff" stroke-width=".55" fill="none"/></svg></div><div id="capaTxt"></div></div>
   <label>Capa (imagem)<span id="trocar" style="display:none"> — se quiser trocar</span><input id="arq" type="file" accept="image/*"></label>
-  <button onclick="salvarJogo()">Salvar jogo</button><button class="s" id="voltar" style="display:none" onclick="voltar()">← Voltar</button><button class="s" onclick="limpar()">Limpar</button>
+  <div class="acts"><button onclick="salvarJogo()">Salvar jogo</button><button class="s" id="voltar" style="display:none" onclick="voltar()">← Voltar</button><button class="s" onclick="limpar()">Limpar</button></div>
 </details>
 
-<div class="box"><b class="bt lst">Jogos (<span id="n">0</span>)</b>
+<div class="box" id="jg"><b class="bt lst">Jogos (<span id="n">0</span>)</b>
   <div class="flt"><input id="busca" type="search" placeholder="Buscar jogo" oninput="lista()"><select id="fc" onchange="lista()"></select><select id="fcat" onchange="lista()"></select><select id="fcp" onchange="lista()"><option value="">Capa: todos</option><option value="sem">🖼️ Sem capa</option><option value="com">Com capa</option></select><select id="fvd" onchange="lista()"><option value="">Vídeo: todos</option><option value="sem">Sem vídeo</option><option value="com">▶️ Com vídeo</option></select></div>
   <button class="s" id="selBtn" onclick="modoSel()">☑️ Seleção em massa</button>
   <div id="selBar" hidden>
@@ -281,6 +336,7 @@ gemini-2.5-flash-lite</textarea></label>
   </div>
   <div id="lista"></div>
   <button onclick="publicar()">Publicar no GitHub</button><button class="s" onclick="baixar()">Baixar jogos.json</button>
+</div>
 </div>
 <dialog id="iad"><b id="iat">Consultando a IA...</b><ul id="ial"></ul><div id="iao"></div><button class="s" onclick="iad.close()">Fechar</button></dialog>
 <div id="selFab" hidden><span id="selFabN">✔ 0</span><button onclick="aplicarLote()">💾 Aplicar</button><button class="s" onclick="fecharSel()">✖ Fechar</button></div>
@@ -1589,6 +1645,53 @@ async function publicar(){
 }
 function baixar(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(jogos,null,2)],{type:"application/json"}));a.download="jogos.json";a.click()}
 iniciarConsoles();iniciarCats();
+
+// ===== Versão computador: menu lateral + painel da aba aberta =====
+const PCmq=matchMedia("(min-width:1024px)");
+const PC_IDS=["cfg","en","pdfx","pg","vs","cs","es","dn","rs","ct","lt","nj","jg"];
+let pcAtivo="jg";
+function pcTxt(id){
+  if(id==="jg")return "📚 Jogos ("+jogos.length+")";
+  if(id==="nj")return "🎮 "+$("ft").textContent;
+  return $(id).querySelector("summary").textContent.trim();
+}
+function pcNavAtualiza(){
+  const nav=$("pcnav");
+  [...nav.children].forEach(b=>{b.firstChild.textContent=pcTxt(b.dataset.p)});
+}
+function pcMostrar(id){
+  pcAtivo=id;
+  PC_IDS.forEach(k=>{
+    const p=$(k),on=k===id;
+    p.classList.toggle("on",on);
+    if(p.tagName==="DETAILS"&&p.open!==on)p.open=on;
+  });
+  [...$("pcnav").children].forEach(b=>{b.classList.toggle("on",b.dataset.p===id);b.lastChild.textContent=b.dataset.p===id?"▾":"▸"});
+}
+function pcInit(){
+  const nav=$("pcnav");
+  PC_IDS.forEach(id=>{
+    const p=$(id);p.classList.add("panel");
+    const b=document.createElement("button");b.type="button";b.dataset.p=id;
+    const t=document.createElement("span"),a=document.createElement("i");a.textContent="▸";
+    b.append(t,a);
+    b.onclick=()=>{if(id==="nj"&&edit!==null)limpar();pcMostrar(id);scrollTo(0,0)};
+    nav.append(b);
+    if(p.tagName==="DETAILS")p.addEventListener("toggle",()=>{
+      if(!PCmq.matches)return;
+      if(p.open&&pcAtivo!==id)pcMostrar(id);
+      else if(!p.open&&pcAtivo===id)(id==="nj")?pcMostrar("jg"):(p.open=true);
+    });
+  });
+  const url=SITE_BASE+"/";
+  $("pcSite").href=url;$("pcHome").href=url;$("pcSiteT").textContent=url.replace(/^https?:\/\//,"").replace(/\/$/,"");
+  const ic=document.querySelector("link[rel=icon]");if(ic)$("pcLogo").src=ic.href;
+  pcNavAtualiza();
+  if(PCmq.matches)pcMostrar("jg");
+  PCmq.addEventListener("change",()=>{if(PCmq.matches)pcMostrar(pcAtivo)});
+}
+{const _l2=lista;lista=function(){_l2.apply(this,arguments);pcNavAtualiza()}}
+pcInit();
 </script>
 </body>
 </html>
