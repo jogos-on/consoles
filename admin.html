@@ -121,6 +121,14 @@ body.sel{padding-bottom:96px}body.sel #msg{bottom:80px}
 #encF{font-size:.85rem;color:var(--er);padding-left:18px;margin:6px 0 0}
 #enc_st{color:var(--mu);font-size:.88rem;margin-top:10px}
 #en hr{border:0;border-top:1px solid var(--bd);margin:14px 0 2px}
+#fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:58px;height:58px;padding:0;margin:0;border-radius:50%;background:linear-gradient(180deg,#f3c93a,#d9a313);color:#1a1300;font:800 2.2rem/1 "Barlow Condensed",Barlow,sans-serif;box-shadow:0 6px 18px #000a,0 0 0 3px #e8b92344;z-index:60;display:flex;align-items:center;justify-content:center}
+#fab:active{transform:scale(.94)}
+.pdfc{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pdfc label{display:block;margin:0;position:relative}
+.pdfc input{position:absolute;opacity:0;width:0;height:0;padding:0;border:0}
+.pdfc span{display:block;padding:8px 14px;border:1px solid var(--bd);border-radius:999px;background:#080d1d;color:var(--fg);font-size:.95rem;cursor:pointer;user-select:none}
+.pdfc input:checked+span{background:var(--gold);border-color:var(--gold);color:#111;font-weight:700}
+.pdfc input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -159,7 +167,9 @@ gemini-2.5-flash-lite</textarea></label>
 </details>
 
 <details id="pdfx"><summary>📄 Exportar lista em PDF</summary>
-  <p style="color:var(--mu);margin:6px 0">Tabela com todos os jogos em ordem alfabética, logo e link do catálogo no topo. O PDF é gerado neste navegador e os links ficam clicáveis.</p>
+  <p style="color:var(--mu);margin:6px 0">Tabela com os jogos agrupados por console (do mais antigo ao mais recente) e em ordem alfabética dentro de cada um, logo e link do catálogo no topo. O PDF é gerado neste navegador e os links ficam clicáveis.</p>
+  <div class="lbl">Consoles a exportar (só aparecem os que têm jogos)</div>
+  <div class="pdfc" id="pdf_cons"></div>
   <button onclick="exportarPdf(true)">📄 PDF com links diretos</button><button class="s" onclick="exportarPdf(false)">📄 PDF sem links diretos</button>
   <div id="pdf_st" style="color:var(--mu);font-size:.88rem;margin-top:10px"></div>
 </details>
@@ -295,6 +305,7 @@ gemini-2.5-flash-lite</textarea></label>
 </dialog>
 <div id="msg" role="status"></div>
 
+<button id="fab" type="button" aria-label="Adicionar novo jogo" title="Adicionar novo jogo" onclick="novoJogoRapido()">+</button>
 <script>
 const $=id=>document.getElementById(id);
 let jogos=[],edit=null,C=JSON.parse(localStorage.getItem("cfg")||"{}");
@@ -815,6 +826,36 @@ function logoPng(){
     img.onerror=()=>res(null);img.src=l.href;
   });
 }
+// ano de lançamento aproximado do console, para ordenar do mais antigo ao mais recente
+const ANO_CONSOLE=[[/^(nes|famicom|nintendo|nintendoentertainmentsystem)$/,1983],[/mastersystem|^sms$/,1985],[/turbografx|pcengine/,1987],[/megadrive|genesis|^md$/,1988],[/^snes$|supernintendo|superfamicom|^sfc$/,1990],[/neogeo/,1990],[/gameboyadvance|^gba$/,2001],[/gameboycolor|^gbc$/,1998],[/^gameboy$|^gb$/,1989],[/saturn/,1994],[/^ps1$|^psx$|^psone$|^playstation1$|^playstation$/,1994],[/nintendo64|^n64$/,1996],[/dreamcast|^dc$/,1998],[/^ps2$|playstation2/,2000],[/gamecube|^gc$|^ngc$/,2001],[/^xbox$|xboxclassic|xboxoriginal/,2001],[/^psp$|playstationportable/,2004],[/^nds$|^ds$|nintendods/,2004],[/xbox360|^x360$/,2005],[/^ps3$|playstation3/,2006],[/^wii$/,2006],[/psvita|^vita$/,2011],[/wiiu/,2012],[/^ps4$|playstation4/,2013],[/xboxone/,2013],[/switch/,2017],[/^ps5$|playstation5/,2020]];
+function anoConsole(c){
+  for(const n of [norm(c.id),norm(c.nome)])for(const [r,a] of ANO_CONSOLE)if(r.test(n))return a;
+  return 9999;
+}
+// consoles cadastrados que têm jogos, do mais antigo ao mais recente (desconhecidos vão por último, na ordem do cadastro)
+function consolesPdf(){
+  const todos=[...CONS];
+  jogos.forEach(j=>{if(j.console&&!todos.some(c=>c.id===j.console))todos.push({id:j.console,nome:String(j.console).toUpperCase()})});
+  return todos.map((c,i)=>({c,i})).filter(x=>jogos.some(j=>j.console===x.c.id))
+    .sort((a,b)=>anoConsole(a.c)-anoConsole(b.c)||a.i-b.i).map(x=>x.c);
+}
+let pdfSel=null; // null = todos
+function pdfFiltroMontar(){
+  const box=$("pdf_cons");if(!box)return;
+  const cs=consolesPdf();
+  if(pdfSel)pdfSel=new Set([...pdfSel].filter(id=>cs.some(c=>c.id===id)));
+  box.replaceChildren();
+  const mk=(txt,chk,fn,all)=>{const l=document.createElement("label"),i=document.createElement("input"),t=document.createElement("span");i.type="checkbox";i.checked=chk;if(all)i.id="pdf_todos";i.onchange=()=>fn(i.checked);t.textContent=txt;l.append(i,t);box.append(l)};
+  const todosMarcado=!pdfSel||pdfSel.size===cs.length;
+  mk("Todos",todosMarcado,v=>{pdfSel=v?null:new Set();pdfFiltroMontar()},true);
+  cs.forEach(c=>mk(conNome(c.id),todosMarcado||pdfSel.has(c.id),v=>{
+    if(!pdfSel)pdfSel=new Set(cs.map(x=>x.id));
+    v?pdfSel.add(c.id):pdfSel.delete(c.id);
+    if(pdfSel.size===cs.length)pdfSel=null;
+    pdfFiltroMontar();
+  }));
+}
+{const _l=lista;lista=function(){_l.apply(this,arguments);pdfFiltroMontar()}}
 async function exportarPdf(comDiretos){
   const st=$("pdf_st");
   if(!jogos.length){st.textContent="Não há jogos para exportar.";return aviso("Não há jogos para exportar.")}
@@ -827,12 +868,16 @@ async function exportarPdf(comDiretos){
     const W=doc.internal.pageSize.getWidth(),M=36;
     const catUrl=SITE_BASE+"/";
     const t1=pdfTxt(CFG&&CFG.titulo1||"Catálogo"),t2=pdfTxt(CFG&&CFG.titulo2||"de jogos");
-    // ordem alfabética (ignora acentos e maiúsculas)
-    const ord=[...jogos].sort((a,b)=>String(a.titulo).localeCompare(String(b.titulo),"pt",{sensitivity:"base",numeric:true}));
-    const linhas=ord.map(j=>{
-      const curto=ehCurto(j)?String(j.link||""):"";
-      const direto=ehCurto(j)?(linkOriginal(j)&&!ehCurtoUrl(linkOriginal(j))?linkOriginal(j):""):String(j.link||"");
-      return {nome:pdfTxt(j.titulo),direto,curto};
+    // consoles selecionados, do mais antigo ao mais recente; dentro de cada um, ordem alfabética
+    const cs=consolesPdf().filter(c=>!pdfSel||pdfSel.has(c.id));
+    if(!cs.length){st.textContent="Marque ao menos um console.";return aviso("Marque ao menos um console para exportar.")}
+    const linhas=[];
+    cs.forEach(c=>{
+      jogos.filter(j=>j.console===c.id).sort((a,b)=>String(a.titulo).localeCompare(String(b.titulo),"pt",{sensitivity:"base",numeric:true})).forEach(j=>{
+        const curto=ehCurto(j)?String(j.link||""):"";
+        const direto=ehCurto(j)?(linkOriginal(j)&&!ehCurtoUrl(linkOriginal(j))?linkOriginal(j):""):String(j.link||"");
+        linhas.push({console:pdfTxt(conNome(c.id)),nome:pdfTxt(j.titulo),direto,curto});
+      });
     });
     const semCurto=linhas.filter(l=>!l.curto).length;
     // cabeçalho
@@ -846,11 +891,11 @@ async function exportarPdf(comDiretos){
     doc.text(linhas.length+" jogos · gerado em "+new Date().toLocaleDateString("pt-BR"),W-M,M+14,{align:"right"});
     doc.setDrawColor(232,185,35);doc.setLineWidth(1.5);doc.line(M,M+46,W-M,M+46);
     // tabela
-    const head=comDiretos?[["Jogo","Link direto","Link encurtado"]]:[["Jogo","Link encurtado"]];
-    const body=linhas.map(l=>comDiretos?[l.nome,l.direto||"-",l.curto||"-"]:[l.nome,l.curto||"-"]);
-    const linkCol=comDiretos?[1,2]:[1];
+    const head=comDiretos?[["Console","Jogo","Link direto","Link encurtado"]]:[["Console","Jogo","Link encurtado"]];
+    const body=linhas.map(l=>comDiretos?[l.console,l.nome,l.direto||"-",l.curto||"-"]:[l.console,l.nome,l.curto||"-"]);
+    const linkCol=comDiretos?[2,3]:[2];
     const largura=W-2*M;
-    const colStyles=comDiretos?{0:{cellWidth:largura*.26},1:{cellWidth:largura*.46},2:{cellWidth:largura*.28}}:{0:{cellWidth:largura*.55},1:{cellWidth:largura*.45}};
+    const colStyles=comDiretos?{0:{cellWidth:largura*.11,fontStyle:"bold"},1:{cellWidth:largura*.25},2:{cellWidth:largura*.38},3:{cellWidth:largura*.26}}:{0:{cellWidth:largura*.17,fontStyle:"bold"},1:{cellWidth:largura*.41},2:{cellWidth:largura*.42}};
     doc.autoTable({
       head,body,startY:M+58,margin:{left:M,right:M,bottom:36},theme:"grid",
       styles:{font:"helvetica",fontSize:8.5,cellPadding:4,overflow:"linebreak",lineColor:[215,220,232],lineWidth:.5,textColor:[25,30,50]},
@@ -869,7 +914,7 @@ async function exportarPdf(comDiretos){
         doc.text("Página "+n,W-M,doc.internal.pageSize.getHeight()-18,{align:"right"});
       }
     });
-    const nomeArq="catalogo-jogos"+(comDiretos?"-com-links-diretos":"-sem-links-diretos")+".pdf";
+    const nomeArq="catalogo-jogos"+(pdfSel&&cs.length===1?"-"+slug(cs[0].nome||cs[0].id):"")+(comDiretos?"-com-links-diretos":"-sem-links-diretos")+".pdf";
     doc.save(nomeArq);
     st.textContent="✔ "+nomeArq+" gerado ("+linhas.length+" jogos"+(semCurto?" · "+semCurto+" sem link encurtado":"")+").";
   }catch(e){st.textContent="Falha ao gerar o PDF: "+e.message;aviso("Falha ao gerar o PDF: "+e.message)}
@@ -1084,6 +1129,11 @@ function editar(i){
   ["titulo","console","genero","ano","link","descricao","senha"].forEach(k=>$(k).value=j[k]||"");$("video").value=j.video?"https://youtu.be/"+j.video:"";
   $("categoria").value=catDe(j);chipsSync("console");chipsSync("categoria");$("popular").checked=!!j.popular;$("ptbr").checked=!!j.ptbr;$("oculto").checked=!!j.oculto;$("arq").value="";
   $("link").value=linkOriginal(j);lkInfoMostrar(j);$("voltar").style.display="inline-block";posLista=scrollY;$("nj").open=true;$("ft").scrollIntoView({block:"start"});statusCapa(j,i);
+}
+function novoJogoRapido(){
+  limpar();$("nj").open=true;
+  $("ft").scrollIntoView({block:"start",behavior:"smooth"});
+  setTimeout(()=>{try{$("titulo").focus({preventScroll:true})}catch(e){}},400);
 }
 function voltar(){limpar();$("nj").open=false;scrollTo(0,posLista)}
 function remover(i){if(confirm("Remover "+jogos[i].titulo+"?")){jogos.splice(i,1);limpar();lista()}}
