@@ -967,5 +967,17 @@
     "link": "https://4br.me/5RQh0PoS",
     "descricao": "Ambientado na década de 1980, o jogo acompanha Tommy Vercetti em sua ascensão no submundo do crime em uma cidade inspirada em Miami. É frequentemente encontrado em versões modificadas por entusiastas no console.",
     "capa": "capas/ps2/grand-theft-auto-6-vice-city-mod.jpg"
+  },
+  {
+    "id": "bomba-patch-mix-itaqui-2027-ps2",
+    "titulo": "Bomba Patch Mix Itaqui 2027",
+    "console": "ps2",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Esportes / Futebol",
+    "ano": "2007",
+    "link": "",
+    "descricao": "Famosa modificação brasileira do clássico Winning Eleven para o PlayStation 2. Traz os elencos atualizados dos times nacionais e internacionais da época.",
+    "capa": "capas/ps2/bomba-patch-mix-itaqui-2027.jpg"
   }
 ]
