@@ -955,5 +955,17 @@
     "link": "https://4br.me/e8ZMW",
     "descricao": "Uma das atualizações mais populares da famosa série de modificações de futebol para o PlayStation 2. Traz os elencos atualizados, novos uniformes e narrações marcantes para a época.",
     "capa": "capas/ps2/super-bomba-patch-2027-geomatrix-dezembro.jpg"
+  },
+  {
+    "id": "grand-theft-auto-6-vice-city-mod-ps2",
+    "titulo": "Grand Theft Auto 6: Vice City MOD",
+    "console": "ps2",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Ação / Mundo Aberto",
+    "ano": "2003",
+    "link": "https://4br.me/5RQh0PoS",
+    "descricao": "Ambientado na década de 1980, o jogo acompanha Tommy Vercetti em sua ascensão no submundo do crime em uma cidade inspirada em Miami. É frequentemente encontrado em versões modificadas por entusiastas no console.",
+    "capa": "capas/ps2/grand-theft-auto-6-vice-city-mod.jpg"
   }
 ]
