@@ -943,5 +943,17 @@
     "link": "https://4br.me/2PMozm",
     "descricao": "O jogo mistura os gêneros de western, horror, e steampunk, e conta a história de Jericho Cross, um pistoleiro fora da lei do Velho Oeste que foi transformado em um vampiro e então recrutado à força por uma organização secreta que caça monstros para lutar contra forças sobrenaturais. O sistema de jogabilidade de Darkwatch é uma reminiscência de Halo: Combat Evolved.",
     "capa": "capas/ps2/darkwatch-pt-br.jpg"
+  },
+  {
+    "id": "super-bomba-patch-2027-geomatrix-dezembro-ps2",
+    "titulo": "Super Bomba Patch 2027 Geomatrix Dezembro",
+    "console": "ps2",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Esportes / Futebol",
+    "ano": "2007",
+    "link": "https://4br.me/e8ZMW",
+    "descricao": "Uma das atualizações mais populares da famosa série de modificações de futebol para o PlayStation 2. Traz os elencos atualizados, novos uniformes e narrações marcantes para a época.",
+    "capa": "capas/ps2/super-bomba-patch-2027-geomatrix-dezembro.jpg"
   }
 ]
