@@ -174,6 +174,7 @@ dialog::backdrop{background:#000a}
 #fil .chip,#fil select{padding:6px 12px;font-size:.9rem}
 #fil select{border:1px solid #2a3350;border-radius:999px;background:#0d1224;color:var(--fg);font-family:inherit;max-width:100%}
 #inst{margin-left:6px}
+.dlc{color:var(--mu);font-size:.9rem;align-self:center}
 </style>
 </head>
 <body>
@@ -252,7 +253,7 @@ let NOVOS=new Set();
 function marcarNovos(){
   try{
     const ant=JSON.parse(localStorage.getItem("vistos")||"null"),agora=Date.now(),atualz={};
-    jogos.forEach(j=>{const t=ant?(ant[j.id]??agora):0;atualz[j.id]=t;if(t&&agora-t<6048e5)NOVOS.add(j.id)});
+    jogos.forEach(j=>{const t=ant?(ant[j.id]??agora):0;atualz[j.id]=t;if(t&&agora-t<2592e5)NOVOS.add(j.id)});
     localStorage.setItem("vistos",JSON.stringify({...ant,...atualz}));
   }catch(e){}
 }
@@ -490,7 +491,24 @@ function doacaoDeve(){
 function doacaoContar(){
   try{if(DOA.freq===0)sessionStorage.setItem("dlSessao","1");else localStorage.setItem("dlCont",String((+localStorage.getItem("dlCont")||0)+1))}catch(e){}
 }
+// Contador de downloads: cole aqui a URL do Firebase Realtime Database (sem barra no final). Vazio = contador desligado.
+const CONT_URL="";
+const CONTS={};
+const dlChave=id=>String(id).replace(/[.$#\[\]\/]/g,"_");
+function dlMostrar(){
+  const el=$("dlc"),n=atual&&CONTS[dlChave(atual.id)];
+  if(el){el.hidden=!n;el.textContent=n?"Downloads: "+n.toLocaleString("pt-BR"):""}
+}
+if(CONT_URL)fetch(CONT_URL+"/dl.json").then(r=>r.json()).then(d=>{Object.assign(CONTS,d||{});dlMostrar()}).catch(()=>{});
+// Soma 1 por jogo e por navegador, para um mesmo visitante não inflar o número
+function dlContar(id){
+  if(!CONT_URL||!id)return;const k=dlChave(id);
+  try{if(localStorage.getItem("dlc:"+k))return;localStorage.setItem("dlc:"+k,"1")}catch(e){}
+  fetch(CONT_URL+"/dl/"+k+".json",{method:"PUT",body:'{".sv":{"increment":1}}',keepalive:true})
+    .then(r=>r.json()).then(n=>{if(typeof n==="number"){CONTS[k]=n;dlMostrar()}}).catch(()=>{});
+}
 function baixarClick(e,a){
+  dlContar(atual&&atual.id);
   const mostrar=doacaoDeve();doacaoContar();
   if(!mostrar){meMarcaBaixado(atual&&atual.id);return true}
   e.preventDefault();DL_URL=a.href;DL_ID=atual&&atual.id;
@@ -634,8 +652,8 @@ function abrir(j){
   if(!j)return;atual=j;history.replaceState(null,"",urlJogo(j));
   const link=seguro(j.link);
   const w=({"1/1":150,"5/7":130,"7/5":170})[PROP[j.console]]||130;
-  $("det").innerHTML=`<div class="top">${j.video?`<div class="vbox" style="width:${w}px;aspect-ratio:${PROP[j.console]||"3/4"}">${j.capa?`<img src="${esc(j.capa)}" alt="Capa de ${esc(j.titulo)}">`:`<div class="ph"><span>SEM CAPA</span></div>`}<iframe title="Vídeo demo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button class="vt" type="button" onclick="alternarVideo(this)"></button></div>`:`${j.capa?`<img src="${esc(j.capa)}" alt="Capa de ${esc(j.titulo)}" style="aspect-ratio:${PROP[j.console]||"3/4"};width:${w}px">`:`<div class="ph" style="aspect-ratio:${PROP[j.console]||"3/4"};width:${w}px"><span>SEM CAPA</span></div>`}`}<h3>${esc(j.titulo)}</h3><div style="color:var(--mu)">${(SEC[j.console]||[""])[0]}${catDe(j)?" - "+esc(catNome(catDe(j))):""}${j.genero?" - "+esc(j.genero):""}${j.ano?" - "+esc(j.ano):""}</div>${j.descricao?`<p>${esc(j.descricao)}</p>`:""}${j.senha?`<p class="pw">Senha: <b>${esc(j.senha)}</b><button class="btn alt sm" onclick="copiarSenha()">Copiar</button></p>`:""}<div class="acts">${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener noreferrer" onclick="return baixarClick(event,this)">Baixar</a>`:""}<button class="btn alt" onclick="compartilhar()">Compartilhar</button><button class="btn alt" onclick="abrirPix()">Doar uns trocados</button><span id="cpok" role="status"></span></div></div>`;
-  meDetalhe(j);
+  $("det").innerHTML=`<div class="top">${j.video?`<div class="vbox" style="width:${w}px;aspect-ratio:${PROP[j.console]||"3/4"}">${j.capa?`<img src="${esc(j.capa)}" alt="Capa de ${esc(j.titulo)}">`:`<div class="ph"><span>SEM CAPA</span></div>`}<iframe title="Vídeo demo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button class="vt" type="button" onclick="alternarVideo(this)"></button></div>`:`${j.capa?`<img src="${esc(j.capa)}" alt="Capa de ${esc(j.titulo)}" style="aspect-ratio:${PROP[j.console]||"3/4"};width:${w}px">`:`<div class="ph" style="aspect-ratio:${PROP[j.console]||"3/4"};width:${w}px"><span>SEM CAPA</span></div>`}`}<h3>${esc(j.titulo)}</h3><div style="color:var(--mu)">${(SEC[j.console]||[""])[0]}${catDe(j)?" - "+esc(catNome(catDe(j))):""}${j.genero?" - "+esc(j.genero):""}${j.ano?" - "+esc(j.ano):""}</div>${j.descricao?`<p>${esc(j.descricao)}</p>`:""}${j.senha?`<p class="pw">Senha: <b>${esc(j.senha)}</b><button class="btn alt sm" onclick="copiarSenha()">Copiar</button></p>`:""}<div class="acts">${link?`<a class="btn" href="${esc(link)}" target="_blank" rel="noopener noreferrer" onclick="return baixarClick(event,this)">Baixar</a>`:""}<button class="btn alt" onclick="compartilhar()">Compartilhar</button><button class="btn alt" onclick="abrirPix()">Doar uns trocados</button><span id="cpok" role="status"></span><span id="dlc" class="dlc" hidden></span></div></div>`;
+  dlMostrar();meDetalhe(j);
   const im=$("det").querySelector(".top img");
   const vb=$("det").querySelector(".vbox");if(vb)alternarVideo(vb.querySelector(".vt"),true);
   if(im)im.onerror=()=>{const d=document.createElement("div");d.className="ph";d.style.cssText=im.style.cssText;d.innerHTML="<span>SEM CAPA</span>";im.replaceWith(d)};
