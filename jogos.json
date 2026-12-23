@@ -980,5 +980,17 @@
     "descricao": "Famosa modificação brasileira do clássico Winning Eleven para o PlayStation 2. Traz os elencos atualizados dos times nacionais e internacionais da época.",
     "capa": "capas/ps2/bomba-patch-mix-itaqui-2027.jpg",
     "video": "Y2KS6tD6kIY"
+  },
+  {
+    "id": "yakuza-2-ps2",
+    "titulo": "Yakuza 2",
+    "console": "ps2",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Ação / Aventura",
+    "ano": "2006",
+    "link": "https://4br.me/GNRC",
+    "descricao": "Kazuma Kiryu retorna ao submundo da máfia japonesa para evitar uma guerra sangrenta entre o clã Tojo e a Aliança Omi. O jogo combina exploração urbana detalhada com um sistema de combate corpo a corpo dinâmico.",
+    "capa": "capas/ps2/yakuza-2.jpg"
   }
 ]
