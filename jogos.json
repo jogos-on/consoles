@@ -1040,5 +1040,17 @@
     "link": "https://4br.me/lWYz3YHU",
     "descricao": "Assuma o papel do ninja Hotsuma em uma Tóquio futurista e derrote inimigos usando sua espada mágica. O jogo é conhecido por seu alto nível de dificuldade e mecânicas ágeis de combate.",
     "capa": "capas/ps2/shinobi-dublado.jpg"
+  },
+  {
+    "id": "devil-may-cry-3-dante-s-awakening-dublado-ps2",
+    "titulo": "Devil May Cry 3: Dante's Awakening (Dublado)",
+    "console": "ps2",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Ação / Hack and slash",
+    "ano": "2005",
+    "link": "https://4br.me/yqe4BBJVZ",
+    "descricao": "Prequela da famosa série de ação que explora o passado conflituoso entre os irmãos Dante e Vergil. O jogo é renomado por seu combate frenético e alto nível de desafio.",
+    "capa": "capas/ps2/devil-may-cry-3-dante-s-awakening-dublado.jpg"
   }
 ]
