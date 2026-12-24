@@ -992,5 +992,17 @@
     "link": "https://4br.me/GNRC",
     "descricao": "Kazuma Kiryu retorna ao submundo da máfia japonesa para evitar uma guerra sangrenta entre o clã Tojo e a Aliança Omi. O jogo combina exploração urbana detalhada com um sistema de combate corpo a corpo dinâmico.",
     "capa": "capas/ps2/yakuza-2.jpg"
+  },
+  {
+    "id": "rayman-ps1-pt-br-dublado-ps1",
+    "titulo": "RAYMAN PS1 PT-BR DUBLADO",
+    "console": "ps1",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Plataforma",
+    "ano": "1995",
+    "link": "https://4br.me/SmCKYze",
+    "descricao": "Ajude Rayman a salvar o seu mundo colorido e mágico das garras do malvado Mr. Dark. Explore mundos fantásticos e liberte os Electoons aprisionados nesta clássica aventura de plataforma 2D.",
+    "capa": "capas/ps1/rayman-ps1-pt-br-dublado.jpg"
   }
 ]
