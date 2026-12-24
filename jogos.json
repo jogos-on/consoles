@@ -1016,5 +1016,17 @@
     "link": "https://4br.me/1LDXr",
     "descricao": "Escolha entre X e Zero para combater as forças de Reploids renegados liderados por Sigma. O jogo traz gráficos em 2D de alta qualidade e cenas em estilo anime para aprimorar a narrativa.",
     "capa": "capas/ps1/megaman-x4-dublado.jpg"
+  },
+  {
+    "id": "tomb-raider-underworld-ps2",
+    "titulo": "Tomb Raider: Underworld",
+    "console": "ps2",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Ação / Aventura",
+    "ano": "2008",
+    "link": "https://4br.me/BtY0i",
+    "descricao": "Lara investiga lendas nórdicas conectadas ao misterioso desaparecimento de sua mãe. Explore locais remotos e subterrâneos mitológicos utilizando novas ferramentas de escalada e combate.",
+    "capa": "capas/ps2/tomb-raider-underworld.jpg"
   }
 ]
