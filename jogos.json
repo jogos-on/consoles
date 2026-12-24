@@ -1028,5 +1028,17 @@
     "link": "https://4br.me/BtY0i",
     "descricao": "Lara investiga lendas nórdicas conectadas ao misterioso desaparecimento de sua mãe. Explore locais remotos e subterrâneos mitológicos utilizando novas ferramentas de escalada e combate.",
     "capa": "capas/ps2/tomb-raider-underworld.jpg"
+  },
+  {
+    "id": "shinobi-dublado-ps2",
+    "titulo": "Shinobi (Dublado)",
+    "console": "ps2",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Ação / Hack and slash",
+    "ano": "2002",
+    "link": "https://4br.me/lWYz3YHU",
+    "descricao": "Assuma o papel do ninja Hotsuma em uma Tóquio futurista e derrote inimigos usando sua espada mágica. O jogo é conhecido por seu alto nível de dificuldade e mecânicas ágeis de combate.",
+    "capa": "capas/ps2/shinobi-dublado.jpg"
   }
 ]
