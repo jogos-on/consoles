@@ -249,18 +249,28 @@ const st={};
 let jogos=[],filtro="todos",catF="todas",atual=null,CATS=[];
 const FX={ptbr:false,video:false,novo:false,gen:""};
 let NOVOS=new Set();
-// Jogo é "NOVO" nas 3 visitas seguintes à última (a visita em que aparece pela 1ª vez conta como a 1ª).
-// Uma visita = uma sessão do navegador; recarregar a página não conta. Na 1ª visita nada é marcado.
-const VISITAS_NOVO=3;
+// Selo NOVO: vale por VISITAS_NOVO visitas (a 1ª é aquela em que o jogo aparece) e por DIAS_NOVO dias.
+// REGRA_NOVO "primeiro": some quando atingir qualquer um dos limites. "ultimo": some só quando atingir os dois.
+// Uma visita = uma sessão do navegador (recarregar não conta). Na 1ª visita ao site nada é marcado.
+const VISITAS_NOVO=3,DIAS_NOVO=2,REGRA_NOVO="primeiro";
 function marcarNovos(){
   try{
-    const sv=JSON.parse(localStorage.getItem("vistos2")||"null");
-    let ant=sv&&sv.ids,n=sv?sv.n:0;
-    if(!sv){const o=JSON.parse(localStorage.getItem("vistos")||"null");if(o){ant={};for(const k in o)ant[k]=0}}
+    const agora=Date.now(),L=k=>JSON.parse(localStorage.getItem(k)||"null");
+    const sv=L("vistos3");let ant=sv&&sv.ids,n=sv?sv.n:0;
+    if(!sv){
+      const o2=L("vistos2"),o1=L("vistos");
+      if(o2){n=o2.n;ant={};for(const k in o2.ids){const v=o2.ids[k];ant[k]=[v,v?agora:0]}}
+      else if(o1){ant={};for(const k in o1)ant[k]=[0,0]}
+    }
     if(!sessionStorage.getItem("sv")){n++;sessionStorage.setItem("sv","1")}
     const ids={};
-    jogos.forEach(j=>{const v=ant?(ant[j.id]??n):0;ids[j.id]=v;if(v&&n-v<VISITAS_NOVO)NOVOS.add(j.id)});
-    localStorage.setItem("vistos2",JSON.stringify({n,ids:{...ant,...ids}}));
+    jogos.forEach(j=>{
+      const e=ant?(ant[j.id]||[n,agora]):[0,0];ids[j.id]=e;
+      if(!e[0])return;
+      const v=n-e[0]<VISITAS_NOVO,d=agora-e[1]<DIAS_NOVO*864e5;
+      if(REGRA_NOVO==="ultimo"?v||d:v&&d)NOVOS.add(j.id);
+    });
+    localStorage.setItem("vistos3",JSON.stringify({n,ids:{...ant,...ids}}));
   }catch(e){}
 }
 function montarFiltros(){
