@@ -58,5 +58,17 @@
       "prop": "7/5",
       "cor": "#8b5cf6"
     }
-  ]
+  ],
+  "agradecimento": {
+    "on": false,
+    "prefixo": "💛Obrigado aos doadores:",
+    "nomes": [
+      "Luana",
+      "Genilson",
+      "..."
+    ],
+    "voltas": 2,
+    "freq": 3,
+    "vel": "normal"
+  }
 }
