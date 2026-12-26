@@ -60,7 +60,7 @@
     }
   ],
   "agradecimento": {
-    "on": false,
+    "on": true,
     "prefixo": "💛Obrigado aos doadores:",
     "nomes": [
       "Luana",
