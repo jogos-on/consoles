@@ -1054,5 +1054,17 @@
     "descricao": "Considerado um dos melhores jogos da franquia, traz um elenco massivo de personagens jogáveis e batalhas tridimensionais intensas. Conta com dezenas de arenas destrutíveis e modos de jogo variados que recriam a história clássica do anime.",
     "capa": "capas/ps2/dragon-ball-z-budokai-tenkaichi-3-beta-5.jpg",
     "video": "dihNqHGp91Y"
+  },
+  {
+    "id": "gran-turismo-4-ps2",
+    "titulo": "Gran Turismo 4",
+    "console": "ps2",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Corrida / Simulação",
+    "ano": "2005",
+    "link": "https://4br.me/Uw6L",
+    "descricao": "É um simulador de corrida realista que traz centenas de veículos licenciados e pistas do mundo todo. O jogo expande a franquia com novos modos de jogo, como o B-Spec, onde você atua como chefe de equipe.",
+    "capa": "capas/ps2/gran-turismo-4.jpg"
   }
 ]
