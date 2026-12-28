@@ -1090,5 +1090,16 @@
     "link": "https://4br.me/ajJVrKa",
     "descricao": "O lendário assassino busca uma vida de paz, mas é forçado a retornar ao trabalho após o sequestro de seu mentor.",
     "capa": "capas/ps2/hitman-2-silent-assassin.jpg"
+  },
+  {
+    "id": "metal-slug-anthology-ps2",
+    "titulo": "Metal Slug Anthology",
+    "console": "ps2",
+    "popular": false,
+    "genero": "Ação / Tiro",
+    "ano": "2006",
+    "link": "https://4br.me/EpFC74Jc",
+    "descricao": "Coletânea que reúne sete clássicos da aclamada franquia de tiro em plataforma arcade. Permite reviver as batalhas contra exércitos rebeldes e alienígenas com suporte para modo cooperativo.",
+    "capa": "capas/ps2/metal-slug-anthology.jpg"
   }
 ]
