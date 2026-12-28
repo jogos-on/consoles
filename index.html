@@ -337,7 +337,9 @@ function iniciarLike(gc){
     pinta();
   };
 }
+let PEDIDOS="";
 function aplicarRedes(l){
+  const p=(Array.isArray(l)?l:[]).find(r=>/pedido/i.test(r&&r.nome||""));PEDIDOS=p?seguro(String(p.url||"").trim()):"";
   const e=$("redes");if(!e)return;
   const h=(Array.isArray(l)?l:[]).map(r=>{const u=seguro(String(r&&r.url||"").trim());return u&&r.nome?`<a class="rede" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${esc(String(r.ic||"🔗").slice(0,4))}</span> ${esc(r.nome)}</a>`:""}).join("");
   e.innerHTML=h;e.hidden=!h;
@@ -444,7 +446,7 @@ function render(){
     return `<section class="sec ${c}" id="s-${c}" data-c="${c}"${n}><div class="sh"><h2>${SEC[c][0]}</h2><p>${SEC[c][1]}</p><div class="cc"><button class="cb" data-a="col-" data-c="${c}" aria-label="Mais colunas, capas menores">−</button><button class="cb" data-a="col+" data-c="${c}" aria-label="Menos colunas, capas maiores">+</button></div></div>${barraOrd(c)}<div class="row ${modo}">${itens.map(j=>card(j,c)).join("")}</div><div class="nav"${nav?"":" hidden"}>${nav}</div></section>`;
   }).join("");
   const rec=(!forc&&jogos.length)?`<section class="sec rec" id="s-rec"><div class="sh"><h2>Recentes${NOVOS.size?`<span class="nvc">${NOVOS.size} ${NOVOS.size>1?"jogos novos":"jogo novo"}</span>`:""}</h2></div><div class="rrow">${jogos.slice(-10).reverse().map(j=>card(j,j.console).replace('class="g" style="','class="g" style="--ar:'+(PROP[j.console]||"1/1")+';').replace(/<em>.*?<\/em>/,"")).join("")}</div></section>`:"";
-  $("grid").innerHTML=(rec+html)||'<p class="vazio">Nenhum jogo encontrado.</p>';
+  $("grid").innerHTML=(rec+html)||('<p class="vazio">Nenhum jogo encontrado.'+(PEDIDOS&&q&&!jogos.some(j=>j.titulo.toLowerCase().includes(q))?`<br><a class="rede" style="display:inline-block;margin-top:14px;background:var(--gold);color:#1a1300" href="${esc(PEDIDOS)}" target="_blank" rel="noopener noreferrer">Pedir este jogo</a>`:"")+'</p>');
   document.querySelectorAll("#grid .sec:not(.rec)").forEach(ajustarCols);
 }
 const nCols=sec=>parseInt(getComputedStyle(sec).getPropertyValue("--n"))||2;
