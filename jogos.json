@@ -1066,5 +1066,17 @@
     "link": "https://4br.me/Uw6L",
     "descricao": "É um simulador de corrida realista que traz centenas de veículos licenciados e pistas do mundo todo. O jogo expande a franquia com novos modos de jogo, como o B-Spec, onde você atua como chefe de equipe.",
     "capa": "capas/ps2/gran-turismo-4.jpg"
+  },
+  {
+    "id": "hitman-contracts-ps2",
+    "titulo": "Hitman: Contracts",
+    "console": "ps2",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Stealth / Ação",
+    "ano": "2004",
+    "link": "https://4br.me/3nk68",
+    "descricao": "Gravemente ferido, o Agente 47 revive memórias de seus contratos mais perigosos em Paris. O título foca em uma atmosfera mais sombria e recapitula missões clássicas da franquia com gráficos melhorados.",
+    "capa": "capas/ps2/hitman-contracts.jpg"
   }
 ]
