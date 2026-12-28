@@ -260,7 +260,7 @@ const ROLO=5,MAXC=6,COLS0=3,LINHAS={1:6,2:5,3:3,4:3,5:3,6:3},pagDe=n=>n*LINHAS[n
 const st={};
 let jogos=[],filtro="todos",catF="todas",atual=null,CATS=[];
 const FX={ptbr:false,video:false,novo:false,gen:""};
-let NOVOS=new Set(),DESDE=new Set();
+let NOVOS=new Set();
 // Selo NOVO: vale por VISITAS_NOVO visitas (a 1ª é aquela em que o jogo aparece) e por DIAS_NOVO dias.
 // REGRA_NOVO "primeiro": some quando atingir qualquer um dos limites. "ultimo": some só quando atingir os dois.
 // Uma visita = uma sessão do navegador (recarregar não conta). Na 1ª visita ao site nada é marcado.
@@ -279,7 +279,6 @@ function marcarNovos(){
     jogos.forEach(j=>{
       const e=ant?(ant[j.id]||[n,agora]):[0,0];ids[j.id]=e;
       if(!e[0])return;
-      if(e[0]===n)DESDE.add(j.id);
       const v=n-e[0]<VISITAS_NOVO,d=agora-e[1]<DIAS_NOVO*864e5;
       if(REGRA_NOVO==="ultimo"?v||d:v&&d)NOVOS.add(j.id);
     });
@@ -444,7 +443,7 @@ function render(){
     const n=` style="--c:var(--${c});--ar:${PROP[c]}${st[c].cols?";--n:"+st[c].cols:""}"`;
     return `<section class="sec ${c}" id="s-${c}" data-c="${c}"${n}><div class="sh"><h2>${SEC[c][0]}</h2><p>${SEC[c][1]}</p><div class="cc"><button class="cb" data-a="col-" data-c="${c}" aria-label="Mais colunas, capas menores">−</button><button class="cb" data-a="col+" data-c="${c}" aria-label="Menos colunas, capas maiores">+</button></div></div>${barraOrd(c)}<div class="row ${modo}">${itens.map(j=>card(j,c)).join("")}</div><div class="nav"${nav?"":" hidden"}>${nav}</div></section>`;
   }).join("");
-  const rec=(!forc&&jogos.length)?`<section class="sec rec" id="s-rec"><div class="sh"><h2>Recentes${DESDE.size?`<span class="nvc">${DESDE.size} ${DESDE.size>1?"jogos novos":"jogo novo"}</span>`:""}</h2></div><div class="rrow">${jogos.slice(-10).reverse().map(j=>card(j,j.console).replace('class="g" style="','class="g" style="--ar:'+(PROP[j.console]||"1/1")+';').replace(/<em>.*?<\/em>/,"")).join("")}</div></section>`:"";
+  const rec=(!forc&&jogos.length)?`<section class="sec rec" id="s-rec"><div class="sh"><h2>Recentes${NOVOS.size?`<span class="nvc">${NOVOS.size} ${NOVOS.size>1?"jogos novos":"jogo novo"}</span>`:""}</h2></div><div class="rrow">${jogos.slice(-10).reverse().map(j=>card(j,j.console).replace('class="g" style="','class="g" style="--ar:'+(PROP[j.console]||"1/1")+';').replace(/<em>.*?<\/em>/,"")).join("")}</div></section>`:"";
   $("grid").innerHTML=(rec+html)||'<p class="vazio">Nenhum jogo encontrado.</p>';
   document.querySelectorAll("#grid .sec:not(.rec)").forEach(ajustarCols);
 }
