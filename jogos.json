@@ -1101,5 +1101,17 @@
     "link": "https://4br.me/EpFC74Jc",
     "descricao": "Coletânea que reúne sete clássicos da aclamada franquia de tiro em plataforma arcade. Permite reviver as batalhas contra exércitos rebeldes e alienígenas com suporte para modo cooperativo.",
     "capa": "capas/ps2/metal-slug-anthology.jpg"
+  },
+  {
+    "id": "freekstyle-ps2",
+    "titulo": "Freekstyle",
+    "console": "ps2",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Corrida / Esportes",
+    "ano": "2002",
+    "link": "https://4br.me/Nh6MJFnx",
+    "descricao": "Um jogo de corrida de motocross estilo arcade focado em manobras radicais e altas velocidades. Os jogadores podem escolher entre diversos pilotos excêntricos e realizar truques insanos para vencer as pistas.",
+    "capa": "capas/ps2/freekstyle.jpg"
   }
 ]
