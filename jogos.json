@@ -1125,5 +1125,19 @@
     "descricao": "Jogo de luta baseado no popular anime, onde você controla duplas formadas por um Mamodo e seu parceiro humano. Participe de batalhas intensas usando feitiços mágicos para derrotar os oponentes.",
     "capa": "capas/ps2/zatch-bell-mamodo-battles.jpg",
     "video": "z3hVVp2Wf00"
+  },
+  {
+    "id": "vigilante-8-second-offense-ps1",
+    "titulo": "Vigilante 8: Second Offense",
+    "console": "ps1",
+    "popular": false,
+    "ptbr": true,
+    "genero": "Vehicular Combat / Ação",
+    "ano": "1999",
+    "link": "https://4br.me/vaUNf",
+    "senha": "jogostraduzidos.com",
+    "descricao": "Sequência do aclamado jogo de combate veicular, oferecendo novas arenas, veículos customizáveis e armas futuristas no final dos anos 70. Os jogadores escolhem entre vigilantes e coiotes para travar batalhas explosivas e cheias de destruição.",
+    "video": "TJTI_9kuT44",
+    "capa": "capas/ps1/vigilante-8-second-offense.jpg"
   }
 ]
